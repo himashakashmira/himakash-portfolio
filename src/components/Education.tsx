@@ -45,8 +45,8 @@ export function Education() {
                   <div
                     className={`absolute -left-8 sm:-left-12 top-6 flex h-7 w-7 sm:h-10 sm:w-10 items-center justify-center rounded-full border ${
                       item.isCurrent
-                        ? 'border-violet-400 bg-[#0B1026] text-violet-300 shadow-[0_0_20px_rgba(168,85,247,0.7)]'
-                        : 'border-violet-500/40 bg-[#0B1026] text-violet-300/80 shadow-[0_0_14px_rgba(139,92,246,0.3)]'
+                        ? 'border-violet-400 light:border-violet-500 bg-[#0B1026] light:bg-white text-violet-300 light:text-violet-700 shadow-[0_0_20px_rgba(168,85,247,0.7)] light:shadow-[0_0_18px_rgba(124,58,237,0.3)]'
+                        : 'border-violet-500/40 light:border-violet-300 bg-[#0B1026] light:bg-white text-violet-300/80 light:text-violet-600 shadow-[0_0_14px_rgba(139,92,246,0.3)] light:shadow-sm'
                     }`}
                   >
                     {item.isCurrent && (
@@ -59,24 +59,24 @@ export function Education() {
                   <div className="glass-panel glass-panel-hover rounded-2xl sm:rounded-3xl p-5 sm:p-7">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                        <h3 className="font-display text-lg sm:text-xl font-bold text-white light:text-slate-900">
                           {item.degree}
                         </h3>
                         {item.institution && (
-                          <p className="mt-1.5 text-sm sm:text-base font-medium text-violet-300">
+                          <p className="mt-1.5 text-sm sm:text-base font-medium text-violet-300 light:text-violet-700">
                             {item.institution}
                           </p>
                         )}
                         {item.detail && (
-                          <p className="mt-1.5 text-sm sm:text-base text-slate-300">
+                          <p className="mt-1.5 text-sm sm:text-base text-slate-300 light:text-slate-600">
                             {item.detail}
                           </p>
                         )}
                       </div>
 
                       {item.status && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/40 bg-violet-500/15 px-3.5 py-1 text-xs font-semibold text-violet-200">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-violet-400/40 light:border-violet-300 bg-violet-500/15 light:bg-violet-50 px-3.5 py-1 text-xs font-semibold text-violet-200 light:text-violet-700">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 light:bg-emerald-500" />
                           Status: {item.status}
                         </span>
                       )}

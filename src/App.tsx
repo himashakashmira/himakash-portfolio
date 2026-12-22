@@ -99,7 +99,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#050816] text-slate-100">
+      <div className="relative min-h-screen bg-[#050816] light:bg-[#F8FAFC] text-slate-100 light:text-slate-900 transition-colors duration-300">
         <PageLoader />
         <ScrollProgress />
         <CustomCursor />

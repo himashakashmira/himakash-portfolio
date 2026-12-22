@@ -26,7 +26,7 @@ export function PageLoader() {
           key="page-loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050816]"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#050816] light:bg-[#F8FAFC]"
           aria-label="Loading portfolio"
         >
           <motion.div
@@ -39,7 +39,7 @@ export function PageLoader() {
             <div className="absolute -inset-6 rounded-full bg-violet-600/20 blur-2xl" />
 
             {/* Minimalist H Monogram */}
-            <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-violet-500/40 bg-[#0B1026] shadow-[0_0_35px_rgba(139,92,246,0.35)]">
+            <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-violet-500/40 light:border-violet-300 bg-[#0B1026] light:bg-white shadow-[0_0_35px_rgba(139,92,246,0.35)] light:shadow-[0_12px_30px_rgba(124,58,237,0.18)]">
               <svg
                 viewBox="0 0 40 40"
                 fill="none"
@@ -60,10 +60,10 @@ export function PageLoader() {
             </div>
 
             <div className="text-center">
-              <p className="font-display text-lg font-bold tracking-wider text-white">
+              <p className="font-display text-lg font-bold tracking-wider text-white light:text-slate-900">
                 {PROFILE.brandName}
               </p>
-              <div className="mt-2 h-0.5 w-28 overflow-hidden rounded-full bg-slate-800">
+              <div className="mt-2 h-0.5 w-28 overflow-hidden rounded-full bg-slate-800 light:bg-slate-200">
                 <motion.div
                   initial={{ x: '-100%' }}
                   animate={{ x: '0%' }}

@@ -70,7 +70,7 @@ function TechBadgeIcon({ tech }: { tech: string }) {
 }
 
 function FeatureIcon({ iconKey }: { iconKey: string }) {
-  const cls = 'h-3.5 w-3.5 shrink-0 text-[#E5C16C]';
+  const cls = 'h-3.5 w-3.5 shrink-0 text-[#E5C16C] light:text-[#A4751A]';
   switch (iconKey) {
     case 'goldrate':
       return <TrendingUp className={cls} />;
@@ -108,33 +108,35 @@ const THEME_CLASSES: Record<
   emerald: {
     borderGlow: 'from-emerald-400/60 via-violet-500/50 to-purple-500/60',
     cardSurface:
-      'bg-[#0B1026]/92 group-hover:shadow-[0_28px_70px_-15px_rgba(139,92,246,0.32)]',
+      'bg-[#0B1026]/92 light:bg-white/95 group-hover:shadow-[0_28px_70px_-15px_rgba(139,92,246,0.32)] light:shadow-[0_18px_40px_-15px_rgba(15,23,42,0.1)] light:group-hover:shadow-[0_24px_55px_-14px_rgba(124,58,237,0.2)]',
     spotlightRgba: 'rgba(16, 185, 129, 0.14)',
-    categoryText: 'text-violet-300/90',
-    titleHover: 'group-hover:text-violet-100',
-    badgeHover: 'group-hover:border-emerald-400/40 group-hover:bg-emerald-500/15',
+    categoryText: 'text-violet-300/90 light:text-violet-700',
+    titleHover: 'group-hover:text-violet-100 light:group-hover:text-violet-800',
+    badgeHover:
+      'group-hover:border-emerald-400/40 group-hover:bg-emerald-500/15 light:group-hover:border-emerald-500/40 light:group-hover:bg-emerald-50',
     primaryBtn:
       'from-violet-600 via-purple-600 to-emerald-500 text-white shadow-[0_0_24px_rgba(16,185,129,0.28)] hover:shadow-[0_0_32px_rgba(139,92,246,0.5)]',
   },
   gold: {
     borderGlow: 'from-[#F3DFA2]/80 via-[#C89D3C]/65 to-[#E5C16C]/75',
     cardSurface:
-      'bg-[#0B0B12]/95 group-hover:shadow-[0_28px_75px_-15px_rgba(212,175,55,0.28)]',
+      'bg-[#0B0B12]/95 light:bg-[#FFFDF7]/98 group-hover:shadow-[0_28px_75px_-15px_rgba(212,175,55,0.28)] light:shadow-[0_18px_40px_-15px_rgba(180,136,48,0.16)] light:group-hover:shadow-[0_24px_55px_-14px_rgba(200,157,60,0.26)]',
     spotlightRgba: 'rgba(212, 175, 55, 0.16)',
-    categoryText: 'text-[#E5C16C]',
-    titleHover: 'group-hover:text-[#F6E9CE]',
+    categoryText: 'text-[#E5C16C] light:text-[#9A6F18]',
+    titleHover: 'group-hover:text-[#F6E9CE] light:group-hover:text-[#78530E]',
     badgeHover: 'group-hover:border-[#E5C16C]/50 group-hover:bg-[#D4AF37]/15',
     primaryBtn:
-      'from-[#C89D3C] via-[#E5C16C] to-[#B88B32] text-[#09080D] font-bold shadow-[0_0_24px_rgba(212,175,55,0.28)] hover:shadow-[0_0_34px_rgba(229,193,108,0.45)]',
+      'from-[#C89D3C] via-[#E5C16C] to-[#B88B32] text-[#09080B] font-bold shadow-[0_0_24px_rgba(212,175,55,0.28)] hover:shadow-[0_0_34px_rgba(229,193,108,0.45)]',
   },
   violet: {
     borderGlow: 'from-purple-500/65 via-pink-500/50 to-violet-500/60',
     cardSurface:
-      'bg-[#0B1026]/92 group-hover:shadow-[0_28px_70px_-15px_rgba(139,92,246,0.32)]',
+      'bg-[#0B1026]/92 light:bg-white/95 group-hover:shadow-[0_28px_70px_-15px_rgba(139,92,246,0.32)] light:shadow-[0_18px_40px_-15px_rgba(15,23,42,0.1)] light:group-hover:shadow-[0_24px_55px_-14px_rgba(124,58,237,0.2)]',
     spotlightRgba: 'rgba(168, 85, 247, 0.16)',
-    categoryText: 'text-violet-300/90',
-    titleHover: 'group-hover:text-violet-100',
-    badgeHover: 'group-hover:border-purple-400/45 group-hover:bg-purple-500/15',
+    categoryText: 'text-violet-300/90 light:text-violet-700',
+    titleHover: 'group-hover:text-violet-100 light:group-hover:text-violet-800',
+    badgeHover:
+      'group-hover:border-purple-400/45 group-hover:bg-purple-500/15 light:group-hover:border-purple-400/50 light:group-hover:bg-purple-50',
     primaryBtn:
       'from-violet-600 via-purple-600 to-fuchsia-600 text-white shadow-[0_0_24px_rgba(168,85,247,0.3)] hover:shadow-[0_0_32px_rgba(168,85,247,0.55)]',
   },
@@ -253,13 +255,13 @@ function ProjectCard({
               {project.category}
             </span>
             {project.liveUrl && (
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300 light:text-emerald-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 light:bg-emerald-500 animate-pulse" />
                 Live Deployed
               </span>
             )}
             {isGold && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#E5C16C]">
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#E5C16C] light:text-[#9A6F18]">
                 <Crown className="h-3 w-3" />
                 Luxury Atelier
               </span>
@@ -267,12 +269,12 @@ function ProjectCard({
           </div>
 
           <h3
-            className={`font-display text-lg sm:text-[1.2rem] font-bold text-white transition-colors leading-snug min-h-[3.25rem] ${theme.titleHover}`}
+            className={`font-display text-lg sm:text-[1.2rem] font-bold text-white light:text-slate-900 transition-colors leading-snug min-h-[3.25rem] ${theme.titleHover}`}
           >
             {project.title}
           </h3>
 
-          <p className="mt-2.5 text-sm text-slate-300 leading-relaxed flex-1">
+          <p className="mt-2.5 text-sm text-slate-300 light:text-slate-600 leading-relaxed flex-1">
             {project.description}
           </p>
 
@@ -282,7 +284,7 @@ function ProjectCard({
               {project.features.map((feat) => (
                 <div
                   key={feat.title}
-                  className="flex items-center gap-1.5 rounded-xl border border-[#E5C16C]/25 bg-[#15121B]/85 px-2.5 py-1.5 text-[10.5px] font-medium text-[#F6E9CE] group-hover:border-[#E5C16C]/50 group-hover:bg-[#D4AF37]/10 transition-colors"
+                  className="flex items-center gap-1.5 rounded-xl border border-[#E5C16C]/25 light:border-[#C89D3C]/35 bg-[#15121B]/85 light:bg-[#FAF4E4] px-2.5 py-1.5 text-[10.5px] font-medium text-[#F6E9CE] light:text-[#3E2F10] group-hover:border-[#E5C16C]/50 group-hover:bg-[#D4AF37]/10 light:group-hover:bg-[#F3E7C9] transition-colors"
                 >
                   <FeatureIcon iconKey={feat.iconKey} />
                   <span className="truncate">{feat.title}</span>
@@ -297,7 +299,7 @@ function ProjectCard({
               {project.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className={`inline-flex items-center gap-1.5 rounded-full border border-violet-500/25 bg-[#050816]/70 px-3 py-1.5 font-mono text-[11px] font-medium text-slate-200 transition-all duration-300 ${theme.badgeHover}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full border border-violet-500/25 light:border-slate-200 bg-[#050816]/70 light:bg-slate-100/90 px-3 py-1.5 font-mono text-[11px] font-medium text-slate-200 light:text-slate-800 transition-all duration-300 ${theme.badgeHover}`}
                 >
                   <TechBadgeIcon tech={tech} />
                   <span>{tech}</span>
@@ -307,7 +309,7 @@ function ProjectCard({
           )}
 
           {/* Action Buttons */}
-          <div className="mt-6 pt-4 border-t border-white/[0.08] flex items-center gap-3">
+          <div className="mt-6 pt-4 border-t border-white/[0.08] light:border-slate-200/80 flex items-center gap-3">
             <div className="flex-1">
               <MagneticWrapper strength={0.16} className="w-full">
                 {project.liveUrl ? (
@@ -345,7 +347,7 @@ function ProjectCard({
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.96 }}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-violet-400/60 hover:bg-violet-500/15 hover:text-white transition-all"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 light:border-slate-200 bg-white/[0.04] light:bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-200 light:text-slate-700 hover:border-violet-400/60 hover:bg-violet-500/15 light:hover:bg-violet-50 hover:text-white light:hover:text-violet-800 transition-all"
                   aria-label={`GitHub repository for ${project.shortTitle}`}
                 >
                   <FaGithub className="h-4 w-4" />
@@ -359,8 +361,8 @@ function ProjectCard({
                   onClick={handleGithubClick}
                   className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-all cursor-pointer ${
                     isGold
-                      ? 'border-[#E5C16C]/30 bg-[#15121B]/80 text-[#F3DFA2] hover:border-[#E5C16C]/70 hover:bg-[#D4AF37]/15'
-                      : 'border-white/15 bg-white/[0.04] text-slate-200 hover:border-violet-400/50 hover:bg-violet-500/15 hover:text-white'
+                      ? 'border-[#E5C16C]/30 light:border-[#C89D3C]/45 bg-[#15121B]/80 light:bg-[#FAF4E4] text-[#F3DFA2] light:text-[#6A4A10] hover:border-[#E5C16C]/70 hover:bg-[#D4AF37]/15'
+                      : 'border-white/15 light:border-slate-200 bg-white/[0.04] light:bg-slate-100 text-slate-200 light:text-slate-700 hover:border-violet-400/50 hover:bg-violet-500/15 light:hover:bg-violet-50 hover:text-white light:hover:text-violet-800'
                   }`}
                   aria-label={`GitHub repository for ${project.shortTitle} (not yet linked)`}
                   title="Repository link placeholder"
@@ -400,7 +402,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
       {/* Subtle decorative floating background accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 h-72 w-[75%] max-w-4xl rounded-full bg-violet-600/10 blur-[120px]"
+        className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 h-72 w-[75%] max-w-4xl rounded-full bg-violet-600/10 light:bg-violet-400/15 blur-[120px]"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -429,7 +431,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                 className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   isActive
                     ? 'text-white'
-                    : 'text-slate-400 hover:text-white border border-white/10 bg-[#0B1026]/60'
+                    : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-950 border border-white/10 light:border-slate-200 bg-[#0B1026]/60 light:bg-white/90'
                 }`}
               >
                 {isActive && (
@@ -472,7 +474,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#030510]/85 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#030510]/85 light:bg-slate-900/50 backdrop-blur-md"
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
@@ -485,8 +487,8 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
               onClick={(e) => e.stopPropagation()}
               className={`glass-panel relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border ${
                 selectedProject.theme === 'gold'
-                  ? 'border-[#E5C16C]/45 bg-[#0B0B12]/95'
-                  : 'border-violet-500/35'
+                  ? 'border-[#E5C16C]/45 bg-[#0B0B12]/95 light:bg-[#FFFDF7]/98'
+                  : 'border-violet-500/35 light:border-violet-200'
               }`}
             >
               <button
@@ -571,7 +573,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                   </div>
                 )}
 
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1026] via-[#0B1026]/20 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1026] via-[#0B1026]/20 light:from-transparent light:via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-6 flex flex-wrap items-center gap-2">
                   <span className="rounded-full border border-violet-400/40 bg-[#050816]/85 px-3 py-1 font-mono text-xs text-violet-200">
                     PROJECT {selectedProject.number}
@@ -595,11 +597,11 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                 <div>
                   <h3
                     id="project-modal-title"
-                    className="font-display text-xl sm:text-2xl font-bold text-white"
+                    className="font-display text-xl sm:text-2xl font-bold text-white light:text-slate-900"
                   >
                     {selectedProject.title}
                   </h3>
-                  <p className="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  <p className="mt-2.5 text-sm sm:text-base text-slate-300 light:text-slate-600 leading-relaxed">
                     {selectedProject.description}
                   </p>
                 </div>
@@ -607,7 +609,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                 {/* Feature Cards inside Modal for AURUM JEWELS */}
                 {selectedProject.features && selectedProject.features.length > 0 ? (
                   <div>
-                    <h4 className="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-[#E5C16C] mb-3">
+                    <h4 className="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-[#E5C16C] light:text-[#9A6F18] mb-3">
                       <Crown className="h-4 w-4" />
                       <span>Platform Feature Highlights</span>
                     </h4>
@@ -615,7 +617,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                       {selectedProject.features.map((feat) => (
                         <div
                           key={feat.title}
-                          className="flex items-center gap-2.5 rounded-xl border border-[#E5C16C]/25 bg-[#15121B]/85 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#F6E9CE]"
+                          className="flex items-center gap-2.5 rounded-xl border border-[#E5C16C]/25 light:border-[#C89D3C]/35 bg-[#15121B]/85 light:bg-[#FAF4E4] px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#F6E9CE] light:text-[#3E2F10]"
                         >
                           <FeatureIcon iconKey={feat.iconKey} />
                           <span>{feat.title}</span>
@@ -625,7 +627,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                   </div>
                 ) : (
                   <div>
-                    <h4 className="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-violet-300 mb-2.5">
+                    <h4 className="flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wider text-violet-300 light:text-violet-700 mb-2.5">
                       <Layers className="h-4 w-4" />
                       <span>Key Focus Areas</span>
                     </h4>
@@ -633,9 +635,9 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                       {selectedProject.highlights.map((highlight) => (
                         <li
                           key={highlight}
-                          className="flex items-start gap-2.5 text-sm text-slate-300"
+                          className="flex items-start gap-2.5 text-sm text-slate-300 light:text-slate-600"
                         >
-                          <CheckCircle2 className="h-4 w-4 text-violet-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="h-4 w-4 text-violet-400 light:text-violet-600 shrink-0 mt-0.5" />
                           <span>{highlight}</span>
                         </li>
                       ))}
@@ -648,7 +650,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                     {selectedProject.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 font-mono text-xs text-violet-200"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-violet-500/30 light:border-slate-200 bg-violet-500/10 light:bg-slate-100 px-3 py-1 font-mono text-xs text-violet-200 light:text-slate-800"
                       >
                         <TechBadgeIcon tech={tech} />
                         <span>{tech}</span>
@@ -658,8 +660,8 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                 )}
 
                 {(!selectedProject.liveUrl || !selectedProject.githubUrl) && (
-                  <div className="rounded-xl border border-violet-500/20 bg-[#050816]/75 p-3.5 flex items-start gap-2.5 text-xs text-slate-300">
-                    <Info className="h-4 w-4 text-violet-300 shrink-0 mt-0.5" />
+                  <div className="rounded-xl border border-violet-500/20 light:border-slate-200 bg-[#050816]/75 light:bg-slate-50 p-3.5 flex items-start gap-2.5 text-xs text-slate-300 light:text-slate-600">
+                    <Info className="h-4 w-4 text-violet-300 light:text-violet-600 shrink-0 mt-0.5" />
                     <span>
                       {selectedProject.liveUrl
                         ? 'Repository URL is currently a placeholder. Update githubUrl in src/data/portfolio.ts.'
@@ -674,7 +676,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                       href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-violet-400/50 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 light:border-slate-200 bg-white/5 light:bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-200 light:text-slate-800 hover:border-violet-400/50 hover:text-white light:hover:text-violet-800 transition-colors"
                     >
                       <FaGithub className="h-4 w-4" />
                       <span>View Repository</span>
@@ -688,7 +690,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                           'Repository link has not been configured yet in src/data/portfolio.ts.'
                         )
                       }
-                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-violet-400/50 hover:text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/15 light:border-slate-200 bg-white/5 light:bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-200 light:text-slate-700 hover:border-violet-400/50 hover:text-white light:hover:text-violet-800 transition-colors cursor-pointer"
                     >
                       <FaGithub className="h-4 w-4" />
                       <span>GitHub (Placeholder)</span>
@@ -716,8 +718,8 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                       }
                       className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
                         selectedProject.theme === 'gold'
-                          ? 'bg-[#D4AF37]/20 border border-[#E5C16C]/45 text-[#F6E9CE] hover:bg-[#D4AF37]/30'
-                          : 'bg-violet-600/25 border border-violet-500/35 text-violet-200 hover:bg-violet-600/35'
+                          ? 'bg-[#D4AF37]/20 border border-[#E5C16C]/45 text-[#F6E9CE] light:text-[#6A4A10] hover:bg-[#D4AF37]/30'
+                          : 'bg-violet-600/25 light:bg-violet-50 border border-violet-500/35 light:border-violet-300 text-violet-200 light:text-violet-700 hover:bg-violet-600/35 light:hover:bg-violet-100'
                       }`}
                     >
                       <span>Live Demo (Placeholder)</span>

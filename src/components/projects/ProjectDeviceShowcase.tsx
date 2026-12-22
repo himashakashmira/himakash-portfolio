@@ -31,7 +31,7 @@ export function ProjectDeviceShowcase({
 
   return (
     <div
-      className={`relative h-[248px] sm:h-[262px] w-full overflow-hidden select-none ${
+      className={`relative h-[248px] sm:h-[262px] w-full overflow-hidden select-none border-b border-transparent light:border-slate-200/75 ${
         isGold ? 'bg-[#09080D]' : 'bg-[#060A1D]'
       }`}
     >
@@ -372,7 +372,7 @@ export function ProjectDeviceShowcase({
 
       {/* Bottom Edge Blend */}
       <div
-        className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t to-transparent z-10 ${
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t to-transparent z-10 light:opacity-0 ${
           isGold ? 'from-[#0B0B12]' : 'from-[#0B1026]'
         }`}
       />

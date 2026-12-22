@@ -22,13 +22,13 @@ export function Footer({ onNavigate, onSocialClick }: FooterProps) {
   };
 
   return (
-    <footer className="relative z-10 border-t border-violet-500/20 bg-[#040613]/90 backdrop-blur-xl">
+    <footer className="relative z-10 border-t border-violet-500/20 light:border-slate-200/90 bg-[#040613]/90 light:bg-white/90 backdrop-blur-xl transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-3 items-center gap-8">
           {/* Left: Brand & Tagline */}
           <div className="flex flex-col items-center md:items-start gap-2.5">
             <Logo size="sm" />
-            <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-300">
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-300 light:text-violet-700">
               {PROFILE.footerTagline}
             </p>
           </div>
@@ -43,7 +43,7 @@ export function Footer({ onNavigate, onSocialClick }: FooterProps) {
                   e.preventDefault();
                   onNavigate(item.id);
                 }}
-                className="text-sm text-slate-400 hover:text-violet-300 transition-colors"
+                className="text-sm text-slate-400 light:text-slate-600 hover:text-violet-300 light:hover:text-violet-700 transition-colors"
               >
                 {item.label}
               </a>
@@ -61,7 +61,7 @@ export function Footer({ onNavigate, onSocialClick }: FooterProps) {
                 onClick={() => onSocialClick(social)}
                 aria-label={`${social.label}${social.isPlaceholder ? ' (placeholder)' : ''}`}
                 title={social.displayValue}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0B1026] text-slate-300 hover:border-violet-400/60 hover:text-white transition-colors cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 light:border-slate-200 bg-[#0B1026] light:bg-slate-50 text-slate-300 light:text-slate-700 hover:border-violet-400/60 light:hover:border-violet-400 hover:text-white light:hover:text-violet-700 transition-colors cursor-pointer"
               >
                 {renderSocialIcon(social.id)}
               </motion.button>
@@ -84,10 +84,10 @@ export function Footer({ onNavigate, onSocialClick }: FooterProps) {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="mt-10 border-t border-white/[0.06] pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div className="mt-10 border-t border-white/[0.06] light:border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 light:text-slate-600">
           <p>&copy; 2026 {PROFILE.fullName}. All Rights Reserved.</p>
-          <p className="text-slate-500">
-            Crafted for <span className="text-slate-300 font-medium">{PROFILE.brandName}</span>
+          <p className="text-slate-500 light:text-slate-600">
+            Crafted for <span className="text-slate-300 light:text-slate-900 font-medium">{PROFILE.brandName}</span>
           </p>
         </div>
       </div>

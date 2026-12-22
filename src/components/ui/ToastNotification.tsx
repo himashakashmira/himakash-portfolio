@@ -27,12 +27,12 @@ export function ToastNotification({ toast, onDismiss }: ToastNotificationProps) 
           role="status"
           aria-live="polite"
         >
-          <div className="glass-panel rounded-2xl border border-violet-500/35 p-4 shadow-[0_20px_50px_rgba(5,8,22,0.85)] flex items-start gap-3">
+          <div className="glass-panel rounded-2xl border border-violet-500/35 light:border-violet-200 p-4 shadow-[0_20px_50px_rgba(5,8,22,0.85)] light:shadow-[0_18px_40px_rgba(15,23,42,0.14)] flex items-start gap-3">
             <div
               className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                 toast.variant === 'success'
-                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                  : 'bg-violet-500/15 text-violet-300 border border-violet-500/30'
+                  ? 'bg-emerald-500/15 text-emerald-300 light:text-emerald-700 border border-emerald-500/30'
+                  : 'bg-violet-500/15 text-violet-300 light:text-violet-700 border border-violet-500/30'
               }`}
             >
               {toast.variant === 'success' ? (
@@ -42,15 +42,15 @@ export function ToastNotification({ toast, onDismiss }: ToastNotificationProps) 
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-white">{toast.title}</p>
+              <p className="text-sm font-semibold text-white light:text-slate-900">{toast.title}</p>
               {toast.description && (
-                <p className="mt-1 text-xs text-slate-300 leading-relaxed">{toast.description}</p>
+                <p className="mt-1 text-xs text-slate-300 light:text-slate-600 leading-relaxed">{toast.description}</p>
               )}
             </div>
             <button
               type="button"
               onClick={onDismiss}
-              className="rounded-lg p-1 text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              className="rounded-lg p-1 text-slate-400 light:text-slate-500 hover:text-white light:hover:text-slate-900 hover:bg-white/10 light:hover:bg-slate-100 transition-colors cursor-pointer"
               aria-label="Dismiss notification"
             >
               <X className="h-4 w-4" />

@@ -132,13 +132,13 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-violet-500/35 bg-[#0B1026]/85 px-4 py-1.5 backdrop-blur-md mb-5 shadow-[0_0_24px_rgba(139,92,246,0.18)]"
+              className="inline-flex items-center gap-2.5 rounded-full border border-violet-500/35 light:border-violet-200 bg-[#0B1026]/85 light:bg-white/90 px-4 py-1.5 backdrop-blur-md mb-5 shadow-[0_0_24px_rgba(139,92,246,0.18)] light:shadow-[0_6px_20px_rgba(124,58,237,0.1)]"
             >
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-400" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 light:bg-violet-500 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-400 light:bg-violet-600" />
               </span>
-              <span className="font-mono text-[11px] sm:text-xs tracking-[0.2em] text-violet-200 uppercase">
+              <span className="font-mono text-[11px] sm:text-xs tracking-[0.2em] text-violet-200 light:text-violet-700 uppercase">
                 {PROFILE.greeting}
               </span>
             </motion.div>
@@ -158,7 +158,7 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.25 }}
-              className="mt-3 text-lg sm:text-xl md:text-2xl font-display font-semibold text-slate-100"
+              className="mt-3 text-lg sm:text-xl md:text-2xl font-display font-semibold text-slate-100 light:text-slate-800"
             >
               {PROFILE.tagline}
             </motion.p>
@@ -170,26 +170,26 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
               transition={{ duration: 0.55, delay: 0.32 }}
               className="mt-3.5 flex flex-wrap items-center justify-center lg:justify-start gap-2.5"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-[#0B1026]/80 px-3.5 py-1.5 backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-                <span className="font-mono text-xs sm:text-sm text-sky-300 font-medium">
+              <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 light:border-violet-200 bg-[#0B1026]/80 light:bg-white/90 px-3.5 py-1.5 backdrop-blur-md light:shadow-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400 light:bg-violet-600" />
+                <span className="font-mono text-xs sm:text-sm text-sky-300 light:text-violet-700 font-medium">
                   {typedRole}
                 </span>
                 {!shouldReduceMotion && (
                   <motion.span
                     animate={{ opacity: [1, 0, 1] }}
                     transition={{ duration: 0.85, repeat: Infinity }}
-                    className="inline-block h-4 w-[2px] bg-violet-400"
+                    className="inline-block h-4 w-[2px] bg-violet-400 light:bg-violet-600"
                     aria-hidden="true"
                   />
                 )}
               </div>
 
-              <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-400">
+              <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-400 light:text-slate-600">
                 {PROFILE.specializations.map((spec, idx) => (
                   <span key={spec} className="inline-flex items-center gap-1.5">
                     {idx > 0 && <span className="text-violet-500/60">&bull;</span>}
-                    <span className="hover:text-violet-200 transition-colors">{spec}</span>
+                    <span className="hover:text-violet-200 light:hover:text-violet-700 transition-colors">{spec}</span>
                   </span>
                 ))}
               </div>
@@ -200,7 +200,7 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.4 }}
-              className="mt-4 text-sm sm:text-base lg:text-[1.05rem] text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+              className="mt-4 text-sm sm:text-base lg:text-[1.05rem] text-slate-300 light:text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed"
             >
               {PROFILE.heroDescription}
             </motion.p>
@@ -231,9 +231,9 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={() => onNavigate('contact')}
-                  className="inline-flex items-center gap-2 rounded-full border border-violet-500/40 bg-[#0B1026]/85 px-6 py-3 text-sm sm:text-base font-semibold text-white backdrop-blur-md hover:border-sky-400/60 hover:bg-violet-500/15 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full border border-violet-500/40 light:border-violet-300 bg-[#0B1026]/85 light:bg-white/95 px-6 py-3 text-sm sm:text-base font-semibold text-white light:text-slate-900 backdrop-blur-md hover:border-sky-400/60 light:hover:border-violet-500 hover:bg-violet-500/15 light:hover:bg-violet-50 light:shadow-sm transition-all cursor-pointer"
                 >
-                  <Send className="h-4 w-4 text-violet-300" />
+                  <Send className="h-4 w-4 text-violet-300 light:text-violet-600" />
                   <span>Let&apos;s Connect</span>
                 </motion.button>
               </MagneticWrapper>
@@ -244,9 +244,9 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={onOpenCv}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-5 py-3 text-sm sm:text-base font-medium text-slate-200 hover:border-violet-400/50 hover:text-white hover:bg-white/[0.08] transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 light:border-slate-200 bg-white/[0.03] light:bg-white/90 px-5 py-3 text-sm sm:text-base font-medium text-slate-200 light:text-slate-700 hover:border-violet-400/50 light:hover:border-violet-400 hover:text-white light:hover:text-slate-950 hover:bg-white/[0.08] light:hover:bg-violet-50 light:shadow-sm transition-all cursor-pointer"
                 >
-                  <Download className="h-4 w-4 text-violet-300" />
+                  <Download className="h-4 w-4 text-violet-300 light:text-violet-600" />
                   <span>Download CV</span>
                 </motion.button>
               </MagneticWrapper>
@@ -271,7 +271,7 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
                     onClick={() => onSocialClick(social)}
                     aria-label={`${social.label}${social.isPlaceholder ? ' (placeholder)' : ''}`}
                     title={social.displayValue}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-[#0B1026]/85 text-slate-300 hover:border-violet-400/70 hover:text-white hover:shadow-[0_0_18px_rgba(139,92,246,0.4)] transition-all cursor-pointer"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 light:border-slate-200 bg-[#0B1026]/85 light:bg-white text-slate-300 light:text-slate-700 hover:border-violet-400/70 light:hover:border-violet-500 hover:text-white light:hover:text-violet-700 hover:shadow-[0_0_18px_rgba(139,92,246,0.4)] light:shadow-sm transition-all cursor-pointer"
                   >
                     {renderSocialIcon(social.id)}
                   </motion.button>
@@ -323,8 +323,8 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
                 transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="relative z-10 w-[82%] h-[90%] rounded-[2.4rem] p-[2px] bg-gradient-to-b from-violet-400/65 via-sky-400/30 to-transparent shadow-[0_25px_75px_-15px_rgba(139,92,246,0.48)]"
               >
-                <div className="relative h-full w-full overflow-hidden rounded-[2.3rem] bg-gradient-to-b from-[#131b3d] via-[#0B1026] to-[#050816]">
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(168,85,247,0.34),transparent_65%)]" />
+                <div className="relative h-full w-full overflow-hidden rounded-[2.3rem] bg-gradient-to-b from-[#131b3d] via-[#0B1026] to-[#050816] light:from-violet-100 light:via-white light:to-[#F8FAFC]">
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(168,85,247,0.34),transparent_65%)] light:bg-[radial-gradient(circle_at_50%_28%,rgba(139,92,246,0.2),transparent_65%)]" />
 
                   <img
                     src={profileImage}
@@ -333,11 +333,11 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
                     loading="eager"
                   />
 
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[#050816] via-[#050816]/65 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-[#050816] via-[#050816]/65 light:from-[#F8FAFC] light:via-[#F8FAFC]/70 to-transparent" />
 
-                  <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 rounded-full border border-violet-400/35 bg-[#050816]/85 px-3.5 py-1 backdrop-blur-md whitespace-nowrap shadow-[0_0_20px_rgba(139,92,246,0.25)]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-                    <span className="font-mono text-[11px] font-medium text-slate-200">
+                  <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 rounded-full border border-violet-400/35 light:border-violet-300 bg-[#050816]/85 light:bg-white/95 px-3.5 py-1 backdrop-blur-md whitespace-nowrap shadow-[0_0_20px_rgba(139,92,246,0.25)] light:shadow-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky-400 light:bg-violet-600" />
+                    <span className="font-mono text-[11px] font-medium text-slate-200 light:text-slate-800">
                       {PROFILE.brandName} &bull; {PROFILE.primaryRole}
                     </span>
                   </div>
@@ -365,9 +365,9 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
                     className={`absolute z-20 ${item.positionClass}`}
                     title={item.name}
                   >
-                    <div className="flex items-center gap-1.5 rounded-xl border border-violet-500/35 bg-[#0B1026]/90 px-2.5 py-2 backdrop-blur-md shadow-[0_8px_24px_rgba(5,8,22,0.85),0_0_16px_rgba(139,92,246,0.22)] hover:border-sky-400/60 transition-colors">
+                    <div className="flex items-center gap-1.5 rounded-xl border border-violet-500/35 light:border-violet-200 bg-[#0B1026]/90 light:bg-white/95 px-2.5 py-2 backdrop-blur-md shadow-[0_8px_24px_rgba(5,8,22,0.85),0_0_16px_rgba(139,92,246,0.22)] light:shadow-[0_10px_24px_rgba(15,23,42,0.12)] hover:border-sky-400/60 light:hover:border-violet-400 transition-colors">
                       <Icon className="h-4 w-4 sm:h-5 sm:w-5" style={{ color: item.color }} />
-                      <span className="hidden sm:inline font-mono text-[11px] font-medium text-slate-200">
+                      <span className="hidden sm:inline font-mono text-[11px] font-medium text-slate-200 light:text-slate-800">
                         {item.name}
                       </span>
                     </div>
@@ -388,16 +388,16 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
           <button
             type="button"
             onClick={() => onNavigate('about')}
-            className="group flex flex-col items-center gap-1.5 text-slate-400 hover:text-violet-300 transition-colors cursor-pointer"
+            className="group flex flex-col items-center gap-1.5 text-slate-400 light:text-slate-500 hover:text-violet-300 light:hover:text-violet-700 transition-colors cursor-pointer"
             aria-label="Scroll to About Me section"
           >
             <span className="font-mono text-[11px] uppercase tracking-[0.22em]">Scroll</span>
             <motion.div
               animate={shouldReduceMotion ? undefined : { y: [0, 6, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-              className="flex h-8 w-5 items-start justify-center rounded-full border border-violet-500/35 p-1"
+              className="flex h-8 w-5 items-start justify-center rounded-full border border-violet-500/35 light:border-violet-300 p-1"
             >
-              <ChevronDown className="h-3.5 w-3.5 text-violet-300" />
+              <ChevronDown className="h-3.5 w-3.5 text-violet-300 light:text-violet-600" />
             </motion.div>
           </button>
         </motion.div>

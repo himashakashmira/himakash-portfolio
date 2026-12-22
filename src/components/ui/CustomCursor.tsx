@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
+import { useTheme } from '../../context/ThemeContext';
 
 type CursorVariant = 'default' | 'pointer' | 'magnetic' | 'card';
 
 export function CustomCursor() {
   const shouldReduceMotion = useReducedMotion();
+  const { isLight } = useTheme();
+  const isLightRef = useRef(isLight);
+  isLightRef.current = isLight;
   const [enabled, setEnabled] = useState(false);
 
   const dotRef = useRef<HTMLDivElement | null>(null);
@@ -42,38 +46,41 @@ export function CustomCursor() {
       const trail = trailRef.current;
       if (!dot || !ring || !trail) return;
 
+      const lightMode = isLightRef.current;
+
       if (variant === 'card') {
         dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%) scale(1.35)`;
         ring.style.width = '58px';
         ring.style.height = '58px';
-        ring.style.borderColor = 'rgba(192, 132, 252, 0.85)';
-        ring.style.backgroundColor = 'rgba(139, 92, 246, 0.14)';
-        ring.style.boxShadow =
-          '0 0 30px rgba(139, 92, 246, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.2)';
+        ring.style.borderColor = lightMode ? 'rgba(109, 40, 217, 0.85)' : 'rgba(192, 132, 252, 0.85)';
+        ring.style.backgroundColor = lightMode ? 'rgba(124, 58, 237, 0.1)' : 'rgba(139, 92, 246, 0.14)';
+        ring.style.boxShadow = lightMode
+          ? '0 0 24px rgba(124, 58, 237, 0.3), inset 0 0 10px rgba(14, 165, 233, 0.15)'
+          : '0 0 30px rgba(139, 92, 246, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.2)';
         trail.style.opacity = isVisible ? '0.6' : '0';
       } else if (variant === 'magnetic') {
         dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%) scale(0.75)`;
         ring.style.width = '50px';
         ring.style.height = '50px';
-        ring.style.borderColor = 'rgba(56, 189, 248, 0.8)';
-        ring.style.backgroundColor = 'rgba(168, 85, 247, 0.16)';
-        ring.style.boxShadow = '0 0 26px rgba(168, 85, 247, 0.5)';
+        ring.style.borderColor = lightMode ? 'rgba(14, 165, 233, 0.85)' : 'rgba(56, 189, 248, 0.8)';
+        ring.style.backgroundColor = lightMode ? 'rgba(124, 58, 237, 0.12)' : 'rgba(168, 85, 247, 0.16)';
+        ring.style.boxShadow = lightMode ? '0 0 20px rgba(124, 58, 237, 0.32)' : '0 0 26px rgba(168, 85, 247, 0.5)';
         trail.style.opacity = isVisible ? '0.7' : '0';
       } else if (variant === 'pointer') {
         dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%) scale(1.2)`;
         ring.style.width = '42px';
         ring.style.height = '42px';
-        ring.style.borderColor = 'rgba(168, 85, 247, 0.85)';
-        ring.style.backgroundColor = 'rgba(168, 85, 247, 0.12)';
-        ring.style.boxShadow = '0 0 22px rgba(168, 85, 247, 0.4)';
+        ring.style.borderColor = lightMode ? 'rgba(124, 58, 237, 0.85)' : 'rgba(168, 85, 247, 0.85)';
+        ring.style.backgroundColor = lightMode ? 'rgba(124, 58, 237, 0.1)' : 'rgba(168, 85, 247, 0.12)';
+        ring.style.boxShadow = lightMode ? '0 0 18px rgba(124, 58, 237, 0.28)' : '0 0 22px rgba(168, 85, 247, 0.4)';
         trail.style.opacity = isVisible ? '0.55' : '0';
       } else {
         dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%) scale(1)`;
         ring.style.width = '32px';
         ring.style.height = '32px';
-        ring.style.borderColor = 'rgba(139, 92, 246, 0.58)';
-        ring.style.backgroundColor = 'rgba(139, 92, 246, 0.04)';
-        ring.style.boxShadow = '0 0 16px rgba(139, 92, 246, 0.25)';
+        ring.style.borderColor = lightMode ? 'rgba(124, 58, 237, 0.65)' : 'rgba(139, 92, 246, 0.58)';
+        ring.style.backgroundColor = lightMode ? 'rgba(124, 58, 237, 0.06)' : 'rgba(139, 92, 246, 0.04)';
+        ring.style.boxShadow = lightMode ? '0 0 14px rgba(124, 58, 237, 0.2)' : '0 0 16px rgba(139, 92, 246, 0.25)';
         trail.style.opacity = isVisible ? '0.45' : '0';
       }
     };
@@ -188,7 +195,7 @@ export function CustomCursor() {
           opacity: 0,
           transition: 'opacity 0.18s ease-out',
         }}
-        className="fixed left-0 top-0 h-2.5 w-2.5 rounded-full bg-violet-400 shadow-[0_0_12px_rgba(168,85,247,0.95)] will-change-transform"
+        className="fixed left-0 top-0 h-2.5 w-2.5 rounded-full bg-violet-400 light:bg-violet-600 shadow-[0_0_12px_rgba(168,85,247,0.95)] light:shadow-[0_0_10px_rgba(109,40,217,0.7)] will-change-transform"
       />
     </div>
   );

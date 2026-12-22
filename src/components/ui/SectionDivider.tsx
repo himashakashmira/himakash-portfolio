@@ -16,7 +16,7 @@ export function SectionDivider() {
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.45, delay: 0.2 }}
-          className="absolute h-2 w-2 rounded-full border border-violet-300/60 bg-[#050816] shadow-[0_0_12px_rgba(139,92,246,0.85)]"
+          className="absolute h-2 w-2 rounded-full border border-violet-300/60 light:border-violet-400 bg-[#050816] light:bg-[#F8FAFC] shadow-[0_0_12px_rgba(139,92,246,0.85)]"
         />
       </div>
     </div>

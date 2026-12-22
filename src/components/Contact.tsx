@@ -179,12 +179,12 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
             transition={{ duration: 0.55 }}
             className="lg:col-span-5 space-y-4"
           >
-            <div className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6 border border-violet-500/20">
+            <div className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6 border border-violet-500/20 light:border-slate-200/90">
               <div>
-                <h3 className="font-display text-xl font-bold text-white">
+                <h3 className="font-display text-xl font-bold text-white light:text-slate-900">
                   Direct Channels
                 </h3>
-                <p className="mt-2 text-sm text-slate-400 leading-relaxed">
+                <p className="mt-2 text-sm text-slate-400 light:text-slate-600 leading-relaxed">
                   Reach out directly via email or connect on GitHub and LinkedIn.
                 </p>
               </div>
@@ -193,21 +193,21 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                 {SOCIAL_LINKS.map((social) => (
                   <div
                     key={social.id}
-                    className="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#050816]/65 p-4 hover:border-violet-500/45 transition-colors"
+                    className="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] light:border-slate-200 bg-[#050816]/65 light:bg-slate-50/90 p-4 hover:border-violet-500/45 transition-colors"
                   >
                     <button
                       type="button"
                       onClick={() => onSocialClick(social)}
                       className="flex items-center gap-3.5 min-w-0 text-left flex-1 cursor-pointer"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-500/30 bg-violet-500/15 text-violet-300 group-hover:scale-105 group-hover:border-sky-400/50 transition-all">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-500/30 light:border-violet-200 bg-violet-500/15 light:bg-violet-50 text-violet-300 light:text-violet-700 group-hover:scale-105 group-hover:border-sky-400/50 light:group-hover:border-violet-400 transition-all">
                         {renderIcon(social.id)}
                       </div>
                       <div className="min-w-0">
-                        <span className="block text-sm font-semibold text-white">
+                        <span className="block text-sm font-semibold text-white light:text-slate-900">
                           {social.label}
                         </span>
-                        <p className="truncate text-xs sm:text-sm text-slate-400 mt-0.5">
+                        <p className="truncate text-xs sm:text-sm text-slate-400 light:text-slate-600 mt-0.5">
                           {social.displayValue}
                         </p>
                       </div>
@@ -217,12 +217,12 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                       <button
                         type="button"
                         onClick={() => handleCopy(social)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-slate-400 hover:text-white hover:border-violet-400/40 transition-colors cursor-pointer"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 light:border-slate-200 bg-white/[0.04] light:bg-white text-slate-400 light:text-slate-600 hover:text-white light:hover:text-violet-700 hover:border-violet-400/40 transition-colors cursor-pointer"
                         aria-label={`Copy ${social.label}`}
                         title={`Copy ${social.label}`}
                       >
                         {copiedId === social.id ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-400" />
+                          <Check className="h-3.5 w-3.5 text-emerald-400 light:text-emerald-600" />
                         ) : (
                           <Copy className="h-3.5 w-3.5" />
                         )}
@@ -233,7 +233,7 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                           href={social.href}
                           target={social.href.startsWith('mailto:') ? undefined : '_blank'}
                           rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-slate-400 hover:text-white hover:border-violet-400/40 transition-colors"
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 light:border-slate-200 bg-white/[0.04] light:bg-white text-slate-400 light:text-slate-600 hover:text-white light:hover:text-violet-700 hover:border-violet-400/40 transition-colors"
                           aria-label={`Open ${social.label}`}
                           title={`Open ${social.label}`}
                         >
@@ -258,14 +258,14 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="glass-panel rounded-3xl p-6 sm:p-8 space-y-5 border border-violet-500/20"
+              className="glass-panel rounded-3xl p-6 sm:p-8 space-y-5 border border-violet-500/20 light:border-slate-200/90"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Full Name */}
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2"
+                    className="block text-xs font-medium uppercase tracking-wider text-slate-300 light:text-slate-700 mb-2"
                   >
                     Full Name
                   </label>
@@ -280,14 +280,14 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                     }}
                     placeholder="Your full name"
                     aria-invalid={Boolean(errors.name)}
-                    className={`w-full rounded-xl border bg-[#050816]/75 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all ${
+                    className={`w-full rounded-xl border bg-[#050816]/75 light:bg-slate-50 px-4 py-3 text-sm text-white light:text-slate-900 placeholder-slate-500 light:placeholder-slate-400 outline-none transition-all ${
                       errors.name
                         ? 'border-rose-500/70 focus:border-rose-400'
-                        : 'border-white/10 focus:border-violet-500 focus:shadow-[0_0_20px_rgba(139,92,246,0.22)]'
+                        : 'border-white/10 light:border-slate-200 focus:border-violet-500 focus:shadow-[0_0_20px_rgba(139,92,246,0.22)]'
                     }`}
                   />
                   {errors.name && (
-                    <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>
+                    <p className="mt-1.5 text-xs text-rose-400 light:text-rose-600">{errors.name}</p>
                   )}
                 </div>
 
@@ -295,7 +295,7 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2"
+                    className="block text-xs font-medium uppercase tracking-wider text-slate-300 light:text-slate-700 mb-2"
                   >
                     Email Address
                   </label>
@@ -310,14 +310,14 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                     }}
                     placeholder="you@example.com"
                     aria-invalid={Boolean(errors.email)}
-                    className={`w-full rounded-xl border bg-[#050816]/75 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all ${
+                    className={`w-full rounded-xl border bg-[#050816]/75 light:bg-slate-50 px-4 py-3 text-sm text-white light:text-slate-900 placeholder-slate-500 light:placeholder-slate-400 outline-none transition-all ${
                       errors.email
                         ? 'border-rose-500/70 focus:border-rose-400'
-                        : 'border-white/10 focus:border-violet-500 focus:shadow-[0_0_20px_rgba(139,92,246,0.22)]'
+                        : 'border-white/10 light:border-slate-200 focus:border-violet-500 focus:shadow-[0_0_20px_rgba(139,92,246,0.22)]'
                     }`}
                   />
                   {errors.email && (
-                    <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>
+                    <p className="mt-1.5 text-xs text-rose-400 light:text-rose-600">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -326,7 +326,7 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2"
+                  className="block text-xs font-medium uppercase tracking-wider text-slate-300 light:text-slate-700 mb-2"
                 >
                   Subject
                 </label>
@@ -341,14 +341,14 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                   }}
                   placeholder="Project collaboration or opportunity"
                   aria-invalid={Boolean(errors.subject)}
-                  className={`w-full rounded-xl border bg-[#050816]/75 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all ${
+                  className={`w-full rounded-xl border bg-[#050816]/75 light:bg-slate-50 px-4 py-3 text-sm text-white light:text-slate-900 placeholder-slate-500 light:placeholder-slate-400 outline-none transition-all ${
                     errors.subject
                       ? 'border-rose-500/70 focus:border-rose-400'
-                      : 'border-white/10 focus:border-violet-500 focus:shadow-[0_0_20px_rgba(139,92,246,0.22)]'
+                      : 'border-white/10 light:border-slate-200 focus:border-violet-500 focus:shadow-[0_0_20px_rgba(139,92,246,0.22)]'
                   }`}
                 />
                 {errors.subject && (
-                  <p className="mt-1.5 text-xs text-rose-400">{errors.subject}</p>
+                  <p className="mt-1.5 text-xs text-rose-400 light:text-rose-600">{errors.subject}</p>
                 )}
               </div>
 
@@ -356,7 +356,7 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-medium uppercase tracking-wider text-slate-300 mb-2"
+                  className="block text-xs font-medium uppercase tracking-wider text-slate-300 light:text-slate-700 mb-2"
                 >
                   Message
                 </label>
@@ -371,14 +371,14 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                   }}
                   placeholder="Tell me about your idea, project, or how we can work together..."
                   aria-invalid={Boolean(errors.message)}
-                  className={`w-full resize-none rounded-xl border bg-[#050816]/75 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all ${
+                  className={`w-full resize-none rounded-xl border bg-[#050816]/75 light:bg-slate-50 px-4 py-3 text-sm text-white light:text-slate-900 placeholder-slate-500 light:placeholder-slate-400 outline-none transition-all ${
                     errors.message
                       ? 'border-rose-500/70 focus:border-rose-400'
-                      : 'border-white/10 focus:border-violet-500 focus:shadow-[0_0_20px_rgba(139,92,246,0.22)]'
+                      : 'border-white/10 light:border-slate-200 focus:border-violet-500 focus:shadow-[0_0_20px_rgba(139,92,246,0.22)]'
                   }`}
                 />
                 {errors.message && (
-                  <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>
+                  <p className="mt-1.5 text-xs text-rose-400 light:text-rose-600">{errors.message}</p>
                 )}
               </div>
 
@@ -389,16 +389,16 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                   animate={{ opacity: 1, y: 0 }}
                   className={`rounded-2xl border p-4 space-y-3 text-sm ${
                     status === 'success'
-                      ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200'
-                      : 'border-rose-500/35 bg-rose-500/10 text-rose-200'
+                      ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-200 light:text-emerald-800'
+                      : 'border-rose-500/35 bg-rose-500/10 text-rose-200 light:text-rose-800'
                   }`}
                   role="status"
                 >
                   <div className="flex items-start gap-3">
                     {status === 'success' ? (
-                      <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-5 w-5 text-emerald-400 light:text-emerald-600 shrink-0 mt-0.5" />
                     ) : (
-                      <AlertTriangle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
+                      <AlertTriangle className="h-5 w-5 text-rose-400 light:text-rose-600 shrink-0 mt-0.5" />
                     )}
                     <p className="leading-relaxed">{feedback}</p>
                   </div>
@@ -407,9 +407,9 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                     <div className="pl-8">
                       <a
                         href={buildMailtoHref()}
-                        className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/15 transition-colors"
+                        className="inline-flex items-center gap-2 rounded-lg border border-white/15 light:border-slate-300 bg-white/10 light:bg-white px-3.5 py-1.5 text-xs font-semibold text-white light:text-slate-900 hover:bg-white/15 light:hover:bg-slate-100 transition-colors"
                       >
-                        <Mail className="h-3.5 w-3.5 text-violet-300" />
+                        <Mail className="h-3.5 w-3.5 text-violet-300 light:text-violet-600" />
                         <span>Send via Email App</span>
                       </a>
                     </div>

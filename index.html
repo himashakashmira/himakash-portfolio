@@ -37,6 +37,22 @@
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
+    <!-- Restore saved theme before paint (defaults to dark for first-time visitors) -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('himakash-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(theme);
+          root.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F8FAFC' : '#050816');
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,7 +61,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#050816] text-slate-100 antialiased selection:bg-violet-500/30 selection:text-violet-200">
+  <body class="bg-[#050816] light:bg-[#F8FAFC] text-slate-100 light:text-slate-900 antialiased selection:bg-violet-500/30 selection:text-violet-200 light:selection:text-violet-900 transition-colors duration-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

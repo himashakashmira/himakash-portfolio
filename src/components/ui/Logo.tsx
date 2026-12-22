@@ -14,7 +14,7 @@ export function Logo({ size = 'md', showText = true }: LogoProps) {
       <motion.div
         whileHover={{ rotate: [0, -4, 4, 0], scale: 1.05 }}
         transition={{ duration: 0.4 }}
-        className={`relative flex items-center justify-center rounded-xl bg-gradient-to-br from-[#131b3d] to-[#080c21] border border-violet-500/35 shadow-[0_0_20px_rgba(139,92,246,0.28)] ${iconDimensions}`}
+        className={`relative flex items-center justify-center rounded-xl bg-gradient-to-br from-[#131b3d] to-[#080c21] light:from-violet-50 light:to-white border border-violet-500/35 light:border-violet-300/80 shadow-[0_0_20px_rgba(139,92,246,0.28)] light:shadow-[0_6px_18px_rgba(124,58,237,0.16)] ${iconDimensions}`}
       >
         <div className="absolute inset-0 rounded-xl bg-gradient-to-tr from-violet-500/15 to-purple-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
         <svg
@@ -43,7 +43,7 @@ export function Logo({ size = 'md', showText = true }: LogoProps) {
       </motion.div>
 
       {showText && (
-        <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-white">
+        <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-white light:text-slate-900">
           Hima<span className="text-gradient-accent">Kash</span>
         </span>
       )}

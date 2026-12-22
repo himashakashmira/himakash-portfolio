@@ -33,12 +33,12 @@ export function SectionHeading({
         }`}
       >
         <span className="h-[2px] w-7 rounded-full bg-gradient-to-r from-violet-500 to-sky-400" />
-        <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-violet-300 font-medium">
+        <span className="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-violet-300 light:text-violet-700 font-medium">
           {eyebrow}
         </span>
       </div>
 
-      <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.7rem] font-bold tracking-tight text-white leading-tight">
+      <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.7rem] font-bold tracking-tight text-white light:text-slate-900 leading-tight">
         {shouldReduceMotion ? (
           <>
             {title}{' '}
@@ -72,7 +72,7 @@ export function SectionHeading({
       </h2>
 
       {description && (
-        <p className="mt-3.5 text-sm sm:text-base text-slate-400 leading-relaxed">
+        <p className="mt-3.5 text-sm sm:text-base text-slate-400 light:text-slate-600 leading-relaxed">
           {description}
         </p>
       )}

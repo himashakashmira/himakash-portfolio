@@ -35,7 +35,26 @@ import {
   SkillCategoryId,
   SkillItem,
 } from '../data/skills';
+import { useTheme } from '../context/ThemeContext';
 import { SectionHeading } from './ui/SectionHeading';
+
+function getThemeSafeIconColor(iconKey: string, defaultColor: string, isLight: boolean): string {
+  if (!isLight) return defaultColor;
+  switch (iconKey) {
+    case 'express':
+      return '#1E293B';
+    case 'github':
+      return '#0F172A';
+    case 'javascript':
+      return '#CA8A04';
+    case 'firebase':
+      return '#D97706';
+    case 'react':
+      return '#0284C7';
+    default:
+      return defaultColor;
+  }
+}
 
 function SkillIcon({ iconKey, color }: { iconKey: string; color: string }) {
   const props = {
@@ -107,6 +126,8 @@ function SkillIcon({ iconKey, color }: { iconKey: string; color: string }) {
 
 function SkillCard({ skill, index }: { skill: SkillItem; index: number }) {
   const shouldReduceMotion = useReducedMotion();
+  const { isLight } = useTheme();
+  const iconColor = getThemeSafeIconColor(skill.iconKey, skill.accentColor, isLight);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 200, damping: 20 });
@@ -153,19 +174,19 @@ function SkillCard({ skill, index }: { skill: SkillItem; index: number }) {
         className="absolute inset-0 rounded-2xl bg-gradient-to-br from-violet-500/45 via-purple-500/20 to-sky-400/40 opacity-25 group-hover:opacity-95 transition-opacity duration-300"
       />
 
-      <div className="relative overflow-hidden rounded-[calc(1rem-1px)] bg-[#0B1026]/90 backdrop-blur-xl p-4 sm:p-5 flex items-center gap-4 shadow-[0_14px_32px_-12px_rgba(2,6,23,0.85)]">
+      <div className="relative overflow-hidden rounded-[calc(1rem-1px)] bg-[#0B1026]/90 light:bg-white/95 backdrop-blur-xl p-4 sm:p-5 flex items-center gap-4 shadow-[0_14px_32px_-12px_rgba(2,6,23,0.85)] light:shadow-[0_12px_28px_-14px_rgba(15,23,42,0.12)]">
         {/* Accent Glow Spot */}
         <div
-          className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full opacity-0 group-hover:opacity-30 blur-xl transition-opacity duration-300"
-          style={{ backgroundColor: skill.accentColor }}
+          className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full opacity-0 group-hover:opacity-30 light:group-hover:opacity-20 blur-xl transition-opacity duration-300"
+          style={{ backgroundColor: iconColor }}
         />
 
-        <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#050816]/85 shadow-inner group-hover:border-violet-400/50 transition-colors">
-          <SkillIcon iconKey={skill.iconKey} color={skill.accentColor} />
+        <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 light:border-slate-200 bg-[#050816]/85 light:bg-slate-50 shadow-inner group-hover:border-violet-400/50 transition-colors">
+          <SkillIcon iconKey={skill.iconKey} color={iconColor} />
         </div>
 
         <div className="relative z-10 min-w-0">
-          <h4 className="font-display text-sm sm:text-base font-semibold text-white group-hover:text-violet-200 transition-colors leading-snug">
+          <h4 className="font-display text-sm sm:text-base font-semibold text-white light:text-slate-900 group-hover:text-violet-200 light:group-hover:text-violet-700 transition-colors leading-snug">
             {skill.name}
           </h4>
         </div>
@@ -210,7 +231,7 @@ export function Skills() {
                 className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
                   isActive
                     ? 'text-white'
-                    : 'text-slate-400 hover:text-white border border-white/10 bg-[#0B1026]/60'
+                    : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-950 border border-white/10 light:border-slate-200 bg-[#0B1026]/60 light:bg-white/90'
                 }`}
               >
                 {isActive && (
@@ -240,12 +261,12 @@ export function Skills() {
               const categorySkills = SKILLS.filter((s) => s.category === category.id);
               return (
                 <div key={category.id} className="space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-white/[0.07] pb-3">
-                    <h3 className="font-display text-lg sm:text-xl font-semibold text-white flex items-center gap-2.5">
-                      <span className="h-2 w-2 rounded-full bg-violet-400 shadow-[0_0_8px_#A855F7]" />
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-b border-white/[0.07] light:border-slate-200 pb-3">
+                    <h3 className="font-display text-lg sm:text-xl font-semibold text-white light:text-slate-900 flex items-center gap-2.5">
+                      <span className="h-2 w-2 rounded-full bg-violet-400 light:bg-violet-600 shadow-[0_0_8px_#A855F7]" />
                       <span>{category.label}</span>
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-400">{category.description}</p>
+                    <p className="text-xs sm:text-sm text-slate-400 light:text-slate-600">{category.description}</p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
