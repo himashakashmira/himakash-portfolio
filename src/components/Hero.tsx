@@ -3,7 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import { ArrowRight, Download, Mail, Send, ChevronDown } from 'lucide-react';
 import { FaGithub, FaLinkedinIn, FaJava } from 'react-icons/fa';
 import { SiReact, SiJavascript, SiNodedotjs, SiMongodb } from 'react-icons/si';
-import profileImage from '../assets/himasha-profile.jpg';
+import profileImage from '../assets/himasha-profile.jpeg';
 import { PROFILE, SOCIAL_LINKS, SocialLink } from '../data/portfolio';
 import { MagneticWrapper } from './ui/MagneticWrapper';
 
