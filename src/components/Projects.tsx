@@ -506,14 +506,14 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                     <div className="relative z-10 w-[56%] overflow-hidden rounded-xl border border-emerald-400/35 shadow-2xl">
                       <img
                         src={rentlankaReal}
-                        alt="RentLanka desktop homepage"
+                        alt="RentLanka equipment and vehicle rental platform desktop homepage"
                         className="w-full aspect-[16/8.2] object-cover object-top"
                       />
                     </div>
                     <div className="relative z-10 w-[26%] overflow-hidden rounded-xl border border-emerald-400/35 shadow-2xl hidden sm:block">
                       <img
                         src={rentlankaListing}
-                        alt="RentLanka item listing portal"
+                        alt="RentLanka host item listing portal form"
                         className="w-full aspect-[16/8.2] object-cover object-top"
                       />
                     </div>
@@ -521,7 +521,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                       <div className="h-full aspect-[9/16] overflow-hidden rounded-[15px] bg-white">
                         <img
                           src={rentlankaMobile}
-                          alt="RentLanka mobile responsive view"
+                          alt="RentLanka mobile responsive interface"
                           className="h-full w-full object-cover object-top"
                         />
                       </div>
@@ -556,7 +556,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                       <div className="h-full aspect-[460/1024] overflow-hidden rounded-[18px] bg-[#0B0F22]">
                         <img
                           src={rasaDealScreen1}
-                          alt="Rasa Deal home feed screenshot"
+                          alt="Rasa Deal mobile app home screen showing food deals and categories"
                           className="h-full w-full object-contain"
                         />
                       </div>
@@ -565,7 +565,7 @@ export function Projects({ onPlaceholderLink }: ProjectsProps) {
                       <div className="h-full aspect-[9/16] overflow-hidden rounded-[17px] bg-[#0B0F22]">
                         <img
                           src={rasaDealScreen2}
-                          alt="Rasa Deal splash screen screenshot"
+                          alt="Rasa Deal mobile app splash screen"
                           className="h-full w-full object-contain"
                         />
                       </div>

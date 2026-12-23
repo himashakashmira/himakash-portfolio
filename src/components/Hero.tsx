@@ -149,6 +149,7 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
               transition={{ duration: 0.6, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
               className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-[4.55rem] font-extrabold tracking-tight text-white leading-[1.04]"
             >
+              <span className="sr-only">{PROFILE.fullName} &mdash; </span>
               <span className="text-gradient-primary">Software</span>{' '}
               <span className="text-gradient-accent">Engineer</span>
             </motion.h1>

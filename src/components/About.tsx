@@ -71,7 +71,7 @@ export function About() {
                   <div className="relative aspect-[4/4.6] overflow-hidden rounded-2xl bg-[#050816] light:bg-slate-100">
                     <img
                       src={aboutImage}
-                      alt="Himasha Kashmira candid portrait"
+                      alt="Himasha Kashmira — Software Engineer and UI/UX Designer portrait"
                       loading="lazy"
                       className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                     />
