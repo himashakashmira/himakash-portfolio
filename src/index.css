@@ -161,18 +161,18 @@ html.light .bg-grid-pattern {
   background-size: 56px 56px;
 }
 
-/* Soft cutout portrait fade mask */
+/* Ultra-subtle bottom-edge feather so full upper body & hands stay crisp */
 .portrait-cutout-mask {
   -webkit-mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 1) 70%,
-    rgba(0, 0, 0, 0.85) 84%,
+    rgba(0, 0, 0, 1) 94%,
+    rgba(0, 0, 0, 0.72) 98%,
     rgba(0, 0, 0, 0) 100%
   );
   mask-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 1) 70%,
-    rgba(0, 0, 0, 0.85) 84%,
+    rgba(0, 0, 0, 1) 94%,
+    rgba(0, 0, 0, 0.72) 98%,
     rgba(0, 0, 0, 0) 100%
   );
 }
