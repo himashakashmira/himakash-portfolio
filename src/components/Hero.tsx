@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight, Download, Mail, Send, ChevronDown } from 'lucide-react';
-import { FaGithub, FaLinkedinIn, FaJava } from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn, FaFacebookF, FaInstagram, FaJava } from 'react-icons/fa';
 import { SiReact, SiJavascript, SiNodedotjs, SiMongodb } from 'react-icons/si';
-import profileImage from '../assets/himasha-profile.jpeg';
+import profileImage from '../assets/himasha-kashmira-software-engineer-portrait.jpeg';
 import { PROFILE, SOCIAL_LINKS, SocialLink } from '../data/portfolio';
 import { MagneticWrapper } from './ui/MagneticWrapper';
 
@@ -115,6 +115,8 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
   const renderSocialIcon = (id: SocialLink['id']) => {
     if (id === 'github') return <FaGithub className="h-4 w-4" />;
     if (id === 'linkedin') return <FaLinkedinIn className="h-4 w-4" />;
+    if (id === 'facebook') return <FaFacebookF className="h-4 w-4" />;
+    if (id === 'instagram') return <FaInstagram className="h-4 w-4" />;
     return <Mail className="h-4 w-4" />;
   };
 
@@ -263,21 +265,44 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
               <span className="text-xs font-mono uppercase tracking-widest text-slate-500 mr-1">
                 Connect
               </span>
-              {SOCIAL_LINKS.map((social) => (
-                <MagneticWrapper key={social.id} strength={0.3}>
-                  <motion.button
-                    type="button"
-                    whileHover={{ y: -2, scale: 1.08 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => onSocialClick(social)}
-                    aria-label={`${social.label}${social.isPlaceholder ? ' (placeholder)' : ''}`}
-                    title={social.displayValue}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 light:border-slate-200 bg-[#0B1026]/85 light:bg-white text-slate-300 light:text-slate-700 hover:border-violet-400/70 light:hover:border-violet-500 hover:text-white light:hover:text-violet-700 hover:shadow-[0_0_18px_rgba(139,92,246,0.4)] light:shadow-sm transition-all cursor-pointer"
-                  >
-                    {renderSocialIcon(social.id)}
-                  </motion.button>
-                </MagneticWrapper>
-              ))}
+              {SOCIAL_LINKS.map((social) => {
+                const isMail = social.href?.startsWith('mailto:') ?? false;
+                const accessibleLabel =
+                  social.id === 'email'
+                    ? `Email ${PROFILE.fullName}`
+                    : `${PROFILE.fullName} on ${social.label}`;
+
+                return (
+                  <MagneticWrapper key={social.id} strength={0.3}>
+                    {social.href ? (
+                      <motion.a
+                        href={social.href}
+                        target={isMail ? undefined : '_blank'}
+                        rel={isMail ? undefined : 'noopener noreferrer'}
+                        whileHover={{ y: -2, scale: 1.08 }}
+                        whileTap={{ scale: 0.95 }}
+                        aria-label={accessibleLabel}
+                        title={accessibleLabel}
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 light:border-slate-200 bg-[#0B1026]/85 light:bg-white text-slate-300 light:text-slate-700 hover:border-violet-400/70 light:hover:border-violet-500 hover:text-white light:hover:text-violet-700 hover:shadow-[0_0_18px_rgba(139,92,246,0.4)] light:shadow-sm transition-all cursor-pointer"
+                      >
+                        {renderSocialIcon(social.id)}
+                      </motion.a>
+                    ) : (
+                      <motion.button
+                        type="button"
+                        whileHover={{ y: -2, scale: 1.08 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => onSocialClick(social)}
+                        aria-label={`${accessibleLabel} (placeholder)`}
+                        title={social.displayValue}
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/12 light:border-slate-200 bg-[#0B1026]/85 light:bg-white text-slate-300 light:text-slate-700 hover:border-violet-400/70 light:hover:border-violet-500 hover:text-white light:hover:text-violet-700 hover:shadow-[0_0_18px_rgba(139,92,246,0.4)] light:shadow-sm transition-all cursor-pointer"
+                      >
+                        {renderSocialIcon(social.id)}
+                      </motion.button>
+                    )}
+                  </MagneticWrapper>
+                );
+              })}
             </motion.div>
           </div>
 
@@ -329,7 +354,7 @@ export function Hero({ onNavigate, onOpenCv, onSocialClick }: HeroProps) {
 
                   <img
                     src={profileImage}
-                    alt="Himasha Kashmira — Software Engineer & Full-Stack Developer"
+                    alt="Himasha Kashmira (HimaKash) — Software Engineer, Full-Stack Developer, and UI/UX Designer"
                     className="relative z-10 h-full w-full object-cover object-top portrait-cutout-mask"
                     loading="eager"
                   />

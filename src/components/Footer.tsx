@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUp, Mail } from 'lucide-react';
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn, FaFacebookF, FaInstagram } from 'react-icons/fa';
 import { NAV_LINKS, PROFILE, SOCIAL_LINKS, SocialLink } from '../data/portfolio';
 import { Logo } from './ui/Logo';
 import { MagneticWrapper } from './ui/MagneticWrapper';
@@ -18,6 +18,8 @@ export function Footer({ onNavigate, onSocialClick }: FooterProps) {
   const renderSocialIcon = (id: SocialLink['id']) => {
     if (id === 'github') return <FaGithub className="h-4 w-4" />;
     if (id === 'linkedin') return <FaLinkedinIn className="h-4 w-4" />;
+    if (id === 'facebook') return <FaFacebookF className="h-4 w-4" />;
+    if (id === 'instagram') return <FaInstagram className="h-4 w-4" />;
     return <Mail className="h-4 w-4" />;
   };
 
@@ -52,20 +54,42 @@ export function Footer({ onNavigate, onSocialClick }: FooterProps) {
 
           {/* Right: Socials + Back to top */}
           <div className="flex items-center justify-center md:justify-end gap-3">
-            {SOCIAL_LINKS.map((social) => (
-              <motion.button
-                key={social.id}
-                type="button"
-                whileHover={{ y: -2, scale: 1.06 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => onSocialClick(social)}
-                aria-label={`${social.label}${social.isPlaceholder ? ' (placeholder)' : ''}`}
-                title={social.displayValue}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 light:border-slate-200 bg-[#0B1026] light:bg-slate-50 text-slate-300 light:text-slate-700 hover:border-violet-400/60 light:hover:border-violet-400 hover:text-white light:hover:text-violet-700 transition-colors cursor-pointer"
-              >
-                {renderSocialIcon(social.id)}
-              </motion.button>
-            ))}
+            {SOCIAL_LINKS.map((social) => {
+              const isMail = social.href?.startsWith('mailto:') ?? false;
+              const accessibleLabel =
+                social.id === 'email'
+                  ? `Email ${PROFILE.fullName}`
+                  : `${PROFILE.fullName} on ${social.label}`;
+
+              return social.href ? (
+                <motion.a
+                  key={social.id}
+                  href={social.href}
+                  target={isMail ? undefined : '_blank'}
+                  rel={isMail ? undefined : 'noopener noreferrer'}
+                  whileHover={{ y: -2, scale: 1.06 }}
+                  whileTap={{ scale: 0.95 }}
+                  aria-label={accessibleLabel}
+                  title={accessibleLabel}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 light:border-slate-200 bg-[#0B1026] light:bg-slate-50 text-slate-300 light:text-slate-700 hover:border-violet-400/60 light:hover:border-violet-400 hover:text-white light:hover:text-violet-700 transition-colors cursor-pointer"
+                >
+                  {renderSocialIcon(social.id)}
+                </motion.a>
+              ) : (
+                <motion.button
+                  key={social.id}
+                  type="button"
+                  whileHover={{ y: -2, scale: 1.06 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => onSocialClick(social)}
+                  aria-label={`${accessibleLabel} (placeholder)`}
+                  title={social.displayValue}
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 light:border-slate-200 bg-[#0B1026] light:bg-slate-50 text-slate-300 light:text-slate-700 hover:border-violet-400/60 light:hover:border-violet-400 hover:text-white light:hover:text-violet-700 transition-colors cursor-pointer"
+                >
+                  {renderSocialIcon(social.id)}
+                </motion.button>
+              );
+            })}
 
             <MagneticWrapper strength={0.28}>
               <motion.button

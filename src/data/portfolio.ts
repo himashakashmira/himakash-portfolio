@@ -4,7 +4,7 @@ export interface NavLinkItem {
 }
 
 export interface SocialLink {
-  id: 'github' | 'linkedin' | 'email';
+  id: 'github' | 'linkedin' | 'facebook' | 'instagram' | 'email';
   label: string;
   displayValue: string;
   href: string | null; // null when placeholder is not yet replaced by user's real URL
@@ -95,7 +95,21 @@ export const SOCIAL_LINKS: SocialLink[] = [
     id: 'linkedin',
     label: 'LinkedIn',
     displayValue: 'linkedin.com/in/himasha-kashmira-201a64385',
-    href: 'https://www.linkedin.com/in/himasha-kashmira-201a64385/',
+    href: 'https://www.linkedin.com/in/himasha-kashmira-201a64385',
+    isPlaceholder: false,
+  },
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    displayValue: 'facebook.com/share/1CxFE4X3AT',
+    href: 'https://www.facebook.com/share/1CxFE4X3AT/',
+    isPlaceholder: false,
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    displayValue: 'instagram.com/himasha_kw',
+    href: 'https://www.instagram.com/himasha_kw/',
     isPlaceholder: false,
   },
   {

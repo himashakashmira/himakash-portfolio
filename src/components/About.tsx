@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { Code2, Palette, BookOpen, Sparkles } from 'lucide-react';
-import aboutImage from '../assets/himasha-about.jpg';
+import aboutImage from '../assets/himasha-kashmira-developer-about.jpg';
 import { ABOUT_CONTENT, PROFILE } from '../data/portfolio';
 import { SectionHeading } from './ui/SectionHeading';
 

@@ -11,7 +11,7 @@ import {
   Loader2,
   ExternalLink,
 } from 'lucide-react';
-import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn, FaFacebookF, FaInstagram } from 'react-icons/fa';
 import { PROFILE, SOCIAL_LINKS, SocialLink } from '../data/portfolio';
 import { SectionHeading } from './ui/SectionHeading';
 import { MagneticWrapper } from './ui/MagneticWrapper';
@@ -157,6 +157,8 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
   const renderIcon = (id: SocialLink['id']) => {
     if (id === 'github') return <FaGithub className="h-5 w-5" />;
     if (id === 'linkedin') return <FaLinkedinIn className="h-5 w-5" />;
+    if (id === 'facebook') return <FaFacebookF className="h-5 w-5" />;
+    if (id === 'instagram') return <FaInstagram className="h-5 w-5" />;
     return <Mail className="h-5 w-5" />;
   };
 
@@ -185,64 +187,95 @@ export function Contact({ onSocialClick, onNotify }: ContactProps) {
                   Direct Channels
                 </h3>
                 <p className="mt-2 text-sm text-slate-400 light:text-slate-600 leading-relaxed">
-                  Reach out directly via email or connect on GitHub and LinkedIn.
+                  Reach out directly via email or connect on GitHub, LinkedIn, Facebook, and Instagram.
                 </p>
               </div>
 
               <div className="space-y-3.5">
-                {SOCIAL_LINKS.map((social) => (
-                  <div
-                    key={social.id}
-                    className="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] light:border-slate-200 bg-[#050816]/65 light:bg-slate-50/90 p-4 hover:border-violet-500/45 transition-colors"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => onSocialClick(social)}
-                      className="flex items-center gap-3.5 min-w-0 text-left flex-1 cursor-pointer"
+                {SOCIAL_LINKS.map((social) => {
+                  const isMail = social.href?.startsWith('mailto:') ?? false;
+                  const accessibleLabel =
+                    social.id === 'email'
+                      ? `Email ${PROFILE.fullName}`
+                      : `${PROFILE.fullName} on ${social.label}`;
+
+                  return (
+                    <div
+                      key={social.id}
+                      className="group flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] light:border-slate-200 bg-[#050816]/65 light:bg-slate-50/90 p-4 hover:border-violet-500/45 transition-colors"
                     >
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-500/30 light:border-violet-200 bg-violet-500/15 light:bg-violet-50 text-violet-300 light:text-violet-700 group-hover:scale-105 group-hover:border-sky-400/50 light:group-hover:border-violet-400 transition-all">
-                        {renderIcon(social.id)}
-                      </div>
-                      <div className="min-w-0">
-                        <span className="block text-sm font-semibold text-white light:text-slate-900">
-                          {social.label}
-                        </span>
-                        <p className="truncate text-xs sm:text-sm text-slate-400 light:text-slate-600 mt-0.5">
-                          {social.displayValue}
-                        </p>
-                      </div>
-                    </button>
-
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(social)}
-                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 light:border-slate-200 bg-white/[0.04] light:bg-white text-slate-400 light:text-slate-600 hover:text-white light:hover:text-violet-700 hover:border-violet-400/40 transition-colors cursor-pointer"
-                        aria-label={`Copy ${social.label}`}
-                        title={`Copy ${social.label}`}
-                      >
-                        {copiedId === social.id ? (
-                          <Check className="h-3.5 w-3.5 text-emerald-400 light:text-emerald-600" />
-                        ) : (
-                          <Copy className="h-3.5 w-3.5" />
-                        )}
-                      </button>
-
-                      {social.href && (
+                      {social.href ? (
                         <a
                           href={social.href}
-                          target={social.href.startsWith('mailto:') ? undefined : '_blank'}
-                          rel={social.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 light:border-slate-200 bg-white/[0.04] light:bg-white text-slate-400 light:text-slate-600 hover:text-white light:hover:text-violet-700 hover:border-violet-400/40 transition-colors"
-                          aria-label={`Open ${social.label}`}
-                          title={`Open ${social.label}`}
+                          target={isMail ? undefined : '_blank'}
+                          rel={isMail ? undefined : 'noopener noreferrer'}
+                          aria-label={accessibleLabel}
+                          className="flex items-center gap-3.5 min-w-0 text-left flex-1"
                         >
-                          <ExternalLink className="h-3.5 w-3.5" />
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-500/30 light:border-violet-200 bg-violet-500/15 light:bg-violet-50 text-violet-300 light:text-violet-700 group-hover:scale-105 group-hover:border-sky-400/50 light:group-hover:border-violet-400 transition-all">
+                            {renderIcon(social.id)}
+                          </div>
+                          <div className="min-w-0">
+                            <span className="block text-sm font-semibold text-white light:text-slate-900">
+                              {social.label}
+                            </span>
+                            <p className="truncate text-xs sm:text-sm text-slate-400 light:text-slate-600 mt-0.5">
+                              {social.displayValue}
+                            </p>
+                          </div>
                         </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onSocialClick(social)}
+                          aria-label={accessibleLabel}
+                          className="flex items-center gap-3.5 min-w-0 text-left flex-1 cursor-pointer"
+                        >
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-500/30 light:border-violet-200 bg-violet-500/15 light:bg-violet-50 text-violet-300 light:text-violet-700 group-hover:scale-105 group-hover:border-sky-400/50 light:group-hover:border-violet-400 transition-all">
+                            {renderIcon(social.id)}
+                          </div>
+                          <div className="min-w-0">
+                            <span className="block text-sm font-semibold text-white light:text-slate-900">
+                              {social.label}
+                            </span>
+                            <p className="truncate text-xs sm:text-sm text-slate-400 light:text-slate-600 mt-0.5">
+                              {social.displayValue}
+                            </p>
+                          </div>
+                        </button>
                       )}
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(social)}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 light:border-slate-200 bg-white/[0.04] light:bg-white text-slate-400 light:text-slate-600 hover:text-white light:hover:text-violet-700 hover:border-violet-400/40 transition-colors cursor-pointer"
+                          aria-label={`Copy ${social.label}`}
+                          title={`Copy ${social.label}`}
+                        >
+                          {copiedId === social.id ? (
+                            <Check className="h-3.5 w-3.5 text-emerald-400 light:text-emerald-600" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+
+                        {social.href && (
+                          <a
+                            href={social.href}
+                            target={isMail ? undefined : '_blank'}
+                            rel={isMail ? undefined : 'noopener noreferrer'}
+                            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 light:border-slate-200 bg-white/[0.04] light:bg-white text-slate-400 light:text-slate-600 hover:text-white light:hover:text-violet-700 hover:border-violet-400/40 transition-colors"
+                            aria-label={`Open ${accessibleLabel}`}
+                            title={`Open ${social.label}`}
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </motion.div>
