@@ -180,6 +180,39 @@ html.light .bg-grid-pattern {
   html {
     scroll-behavior: auto;
   }
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  animation: marquee-left 34s linear infinite;
+}
+
+.marquee-track-right {
+  animation: marquee-right 38s linear infinite;
+}
+
+.marquee-group:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 @media (pointer: fine) {
