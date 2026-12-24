@@ -225,3 +225,12 @@ html.light .bg-grid-pattern {
     cursor: none !important;
   }
 }
+
+/* Hide scrollbars cleanly for swipeable mobile category rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

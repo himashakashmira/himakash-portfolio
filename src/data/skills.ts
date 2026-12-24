@@ -20,6 +20,7 @@ export interface SkillCategoryMeta {
   id: Exclude<SkillCategoryId, 'all'>;
   label: string;
   shortLabel: string;
+  mobileLabel: string;
   description: string;
 }
 
@@ -28,30 +29,35 @@ export const SKILL_CATEGORIES: SkillCategoryMeta[] = [
     id: 'frontend',
     label: 'Frontend Development',
     shortLabel: 'Frontend',
+    mobileLabel: 'Frontend Development',
     description: 'Crafting responsive, interactive interfaces and modern component systems',
   },
   {
     id: 'backend',
     label: 'Backend Development',
     shortLabel: 'Backend',
+    mobileLabel: 'Backend Development',
     description: 'Engineering reliable server logic, OOP architecture, and RESTful APIs',
   },
   {
     id: 'mobile',
     label: 'Mobile Development',
     shortLabel: 'Mobile',
+    mobileLabel: 'Mobile Development',
     description: 'Building cross-platform and native Android mobile experiences',
   },
   {
     id: 'database',
     label: 'Database & Backend Services',
     shortLabel: 'Databases',
+    mobileLabel: 'Database & Cloud',
     description: 'Relational, NoSQL, and cloud-hosted real-time data platforms',
   },
   {
     id: 'tools_design',
     label: 'Tools & Design',
     shortLabel: 'Tools & Design',
+    mobileLabel: 'Tools & Design',
     description: 'Version control, prototyping, UI/UX design, and responsive web craft',
   },
 ];

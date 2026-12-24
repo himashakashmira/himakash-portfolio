@@ -248,8 +248,12 @@ export function Skills() {
   const shouldReduceMotion = useReducedMotion();
   const { isLight } = useTheme();
   const [selectedCategory, setSelectedCategory] = useState<SkillCategoryId>('all');
+  const [mobileCategory, setMobileCategory] = useState<Exclude<SkillCategoryId, 'all'>>('frontend');
+  const [mobileDirection, setMobileDirection] = useState<number>(1);
   const [activeSkill, setActiveSkill] = useState<SkillItem | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const mobileTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
 
   // Dismiss tapped tooltip when tapping outside on mobile/desktop
   useEffect(() => {
@@ -266,6 +270,45 @@ export function Skills() {
     setActiveSkill((prev) => (prev?.name === skill.name ? null : skill));
   };
 
+  const handleSelectMobileCategory = (nextCat: Exclude<SkillCategoryId, 'all'>) => {
+    if (nextCat === mobileCategory) return;
+    const prevIdx = SKILL_CATEGORIES.findIndex((c) => c.id === mobileCategory);
+    const nextIdx = SKILL_CATEGORIES.findIndex((c) => c.id === nextCat);
+    setMobileDirection(nextIdx >= prevIdx ? 1 : -1);
+    setMobileCategory(nextCat);
+    mobileTabRefs.current[nextCat]?.scrollIntoView({
+      behavior: shouldReduceMotion ? 'auto' : 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+  };
+
+  const handleMobileTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length !== 1) return;
+    swipeStartRef.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+
+  const handleMobileTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!swipeStartRef.current || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - swipeStartRef.current.x;
+    const dy = e.changedTouches[0].clientY - swipeStartRef.current.y;
+    swipeStartRef.current = null;
+
+    // Require clear horizontal intent so vertical scrolling stays untouched
+    if (Math.abs(dx) < 46 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+
+    const currentIdx = SKILL_CATEGORIES.findIndex((c) => c.id === mobileCategory);
+    if (dx < 0 && currentIdx < SKILL_CATEGORIES.length - 1) {
+      handleSelectMobileCategory(SKILL_CATEGORIES[currentIdx + 1].id);
+    } else if (dx > 0 && currentIdx > 0) {
+      handleSelectMobileCategory(SKILL_CATEGORIES[currentIdx - 1].id);
+    }
+  };
+
+  const mobileCategoryMeta =
+    SKILL_CATEGORIES.find((cat) => cat.id === mobileCategory) ?? SKILL_CATEGORIES[0];
+  const mobileCategorySkills = SKILLS.filter((s) => s.category === mobileCategory);
+
   const visibleCategories =
     selectedCategory === 'all'
       ? SKILL_CATEGORIES
@@ -279,14 +322,152 @@ export function Skills() {
   );
 
   return (
-    <section id="skills" className="relative z-10 py-20 sm:py-24 lg:py-28">
+    <section id="skills" className="relative z-10 overflow-x-clip py-14 sm:py-16 md:py-24 lg:py-28">
       <div ref={containerRef} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Technical Stack"
-          title="My"
-          highlight="Skills"
-          description="Explore the technologies I engineer with — hover or tap any icon to inspect each tool."
-        />
+        {/* ============================================================
+            DEDICATED COMPACT MOBILE EXPERIENCE (320px - 767px)
+           ============================================================ */}
+        <div className="md:hidden">
+          <div className="text-center mb-5">
+            <span className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 light:border-violet-300/80 bg-violet-500/10 light:bg-violet-50 px-3 py-1 text-[10px] font-mono font-medium uppercase tracking-[0.2em] text-violet-300 light:text-violet-700 mb-2.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-violet-400 light:bg-violet-600" />
+              Technical Stack
+            </span>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white light:text-slate-900">
+              Technical{' '}
+              <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-cyan-300 light:from-violet-700 light:to-sky-600 bg-clip-text text-transparent">
+                Skills
+              </span>
+            </h2>
+            <p className="mt-1.5 text-xs text-slate-400 light:text-slate-600">
+              Swipe categories to explore my stack
+            </p>
+          </div>
+
+          {/* Horizontal Swipeable Category Selector */}
+          <div
+            role="tablist"
+            aria-label="Mobile skill categories"
+            className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-2 snap-x snap-mandatory touch-pan-x"
+          >
+            {SKILL_CATEGORIES.map((cat) => {
+              const isActive = mobileCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  ref={(el) => {
+                    mobileTabRefs.current[cat.id] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleSelectMobileCategory(cat.id)}
+                  className={`relative shrink-0 snap-start whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                    isActive
+                      ? 'text-white'
+                      : 'border border-white/12 light:border-slate-200 bg-[#0B1026]/75 light:bg-white/95 text-slate-300 light:text-slate-700'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="mobileSkillTab"
+                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-600 via-purple-600 to-cyan-500 shadow-[0_0_18px_rgba(139,92,246,0.45)]"
+                    />
+                  )}
+                  <span className="relative z-10">{cat.mobileLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Active Category Subtle Indicator */}
+          <div className="mt-2 mb-5 flex items-center justify-between px-1 text-[11px] font-mono text-violet-300/90 light:text-violet-700">
+            <span className="truncate">{mobileCategoryMeta.mobileLabel}</span>
+            <span className="shrink-0 text-slate-400 light:text-slate-500">
+              {mobileCategorySkills.length}{' '}
+              {mobileCategorySkills.length === 1 ? 'skill' : 'skills'}
+            </span>
+          </div>
+
+          {/* Compact 3-Column Icon Grid with Swipe Gesture */}
+          <div
+            onTouchStart={handleMobileTouchStart}
+            onTouchEnd={handleMobileTouchEnd}
+            className="min-h-[210px] rounded-2xl border border-violet-500/20 light:border-violet-200/80 bg-[#0B1026]/55 light:bg-white/80 px-3 py-5 backdrop-blur-xl shadow-[0_14px_34px_-16px_rgba(2,6,23,0.75)] light:shadow-[0_12px_28px_-14px_rgba(15,23,42,0.08)]"
+          >
+            <AnimatePresence mode="wait" custom={mobileDirection}>
+              <motion.div
+                key={mobileCategory}
+                custom={mobileDirection}
+                initial={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, x: mobileDirection * 18 }
+                }
+                animate={{ opacity: 1, x: 0 }}
+                exit={
+                  shouldReduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, x: mobileDirection * -18 }
+                }
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-3 gap-x-2 gap-y-5"
+              >
+                {mobileCategorySkills.map((skill, idx) => {
+                  const iconColor = getThemeSafeIconColor(
+                    skill.iconKey,
+                    skill.accentColor,
+                    isLight
+                  );
+                  return (
+                    <motion.div
+                      key={skill.name}
+                      initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.86, y: 10 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      transition={{
+                        duration: 0.28,
+                        delay: shouldReduceMotion ? 0 : idx * 0.04,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+                      className="group flex flex-col items-center text-center"
+                    >
+                      <div className="relative flex h-14 w-14 min-[375px]:h-[3.75rem] min-[375px]:w-[3.75rem] items-center justify-center rounded-2xl border border-white/14 light:border-slate-200 bg-[#050816]/85 light:bg-white shadow-[0_10px_22px_-8px_rgba(2,6,23,0.85)] light:shadow-[0_8px_18px_-8px_rgba(15,23,42,0.1)] transition-transform duration-200 group-active:border-violet-400/70">
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-1.5 rounded-xl opacity-20 blur-md"
+                          style={{ backgroundColor: iconColor }}
+                        />
+                        <span className="relative z-10">
+                          <SkillLogo
+                            iconKey={skill.iconKey}
+                            color={iconColor}
+                            sizeClass="h-7 w-7 min-[375px]:h-8 min-[375px]:w-8"
+                          />
+                        </span>
+                      </div>
+                      <span className="mt-2 text-[11px] min-[375px]:text-xs font-medium leading-tight text-slate-200 light:text-slate-800 max-w-[96px]">
+                        {skill.name}
+                      </span>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* ============================================================
+            PRESERVED TABLET & DESKTOP EXPERIENCE (768px+)
+           ============================================================ */}
+        <div className="hidden md:block">
+          <SectionHeading
+            eyebrow="Technical Stack"
+            title="My"
+            highlight="Skills"
+            description="Explore the technologies I engineer with — hover or tap any icon to inspect each tool."
+          />
 
         {/* Dual Seamless Infinite Horizontal Marquees (shown in All view when motion is allowed) */}
         {selectedCategory === 'all' && !shouldReduceMotion && (
@@ -471,6 +652,7 @@ export function Skills() {
             })}
           </motion.div>
         </AnimatePresence>
+        </div>
       </div>
     </section>
   );

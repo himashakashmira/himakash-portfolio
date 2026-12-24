@@ -10,6 +10,7 @@ import { CvModal } from './components/ui/CvModal';
 import { ToastMessage, ToastNotification } from './components/ui/ToastNotification';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { FeaturedProjects } from './components/FeaturedProjects';
 import { About } from './components/About';
 import { Skills } from './components/Skills';
 import { Education } from './components/Education';
@@ -117,6 +118,8 @@ export function App() {
             onOpenCv={() => setCvModalOpen(true)}
             onSocialClick={handleSocialClick}
           />
+          <SectionDivider />
+          <FeaturedProjects onNavigate={handleNavigate} />
           <SectionDivider />
           <About />
           <SectionDivider />
