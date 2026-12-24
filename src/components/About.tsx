@@ -6,7 +6,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { Code2, Palette, BookOpen, Terminal } from 'lucide-react';
+import { Code2, Palette, BookOpen } from 'lucide-react';
 import { FaJava } from 'react-icons/fa';
 import { SiReact, SiTypescript, SiNodedotjs, SiFigma } from 'react-icons/si';
 import { ABOUT_CONTENT, PROFILE } from '../data/portfolio';
@@ -19,46 +19,51 @@ const HIGHLIGHT_ICONS = {
   learning: BookOpen,
 };
 
-const FLOATING_TECH_SYMBOLS = [
+const ORBIT_BADGES = [
   {
     label: 'React',
     icon: SiReact,
-    color: '#61DAFB',
+    color: '#38BDF8',
     lightColor: '#0284C7',
-    pos: 'top-4 left-4 sm:top-6 sm:left-6',
+    pos: '-top-5 left-4 sm:-top-6 sm:left-5',
+    tilt: '-rotate-6',
     delay: 0,
   },
   {
     label: 'TypeScript',
     icon: SiTypescript,
-    color: '#3178C6',
+    color: '#60A5FA',
     lightColor: '#2563EB',
-    pos: 'top-4 right-4 sm:top-6 sm:right-6',
-    delay: 0.6,
+    pos: '-top-5 right-4 sm:-top-6 sm:right-5',
+    tilt: 'rotate-6',
+    delay: 0.5,
   },
   {
     label: 'Java',
     icon: FaJava,
-    color: '#F89820',
-    lightColor: '#D97706',
-    pos: 'bottom-16 left-4 sm:bottom-20 sm:left-6',
-    delay: 1.1,
+    color: '#FB923C',
+    lightColor: '#EA580C',
+    pos: 'top-[36%] -left-2 sm:-left-5',
+    tilt: '-rotate-3',
+    delay: 1.0,
   },
   {
     label: 'Node.js',
     icon: SiNodedotjs,
-    color: '#5FA04E',
+    color: '#4ADE80',
     lightColor: '#16A34A',
-    pos: 'bottom-16 right-4 sm:bottom-20 sm:right-6',
-    delay: 0.4,
+    pos: 'top-[40%] -right-2 sm:-right-5',
+    tilt: 'rotate-3',
+    delay: 0.3,
   },
   {
     label: 'Figma',
     icon: SiFigma,
-    color: '#F24E1E',
-    lightColor: '#EA580C',
-    pos: 'top-1/2 -translate-y-1/2 right-3 sm:right-4 hidden sm:flex',
-    delay: 0.9,
+    color: '#F472B6',
+    lightColor: '#DB2777',
+    pos: 'bottom-4 left-3 sm:bottom-5 sm:-left-3',
+    tilt: '-rotate-3',
+    delay: 0.8,
   },
 ];
 
@@ -70,12 +75,12 @@ export function About() {
   const tiltY = useMotionValue(0);
   const smoothTiltX = useSpring(tiltX, { stiffness: 160, damping: 20 });
   const smoothTiltY = useSpring(tiltY, { stiffness: 160, damping: 20 });
-  const rotateX = useTransform(smoothTiltY, [-0.5, 0.5], [6, -6]);
-  const rotateY = useTransform(smoothTiltX, [-0.5, 0.5], [-6, 6]);
+  const rotateX = useTransform(smoothTiltY, [-0.5, 0.5], [5.5, -5.5]);
+  const rotateY = useTransform(smoothTiltX, [-0.5, 0.5], [-5.5, 5.5]);
 
-  const spotX = useMotionValue(180);
-  const spotY = useMotionValue(180);
-  const spotlight = useMotionTemplate`radial-gradient(320px circle at ${spotX}px ${spotY}px, rgba(139, 92, 246, 0.2), rgba(56, 189, 248, 0.08) 45%, transparent 75%)`;
+  const spotX = useMotionValue(200);
+  const spotY = useMotionValue(160);
+  const spotlight = useMotionTemplate`radial-gradient(300px circle at ${spotX}px ${spotY}px, rgba(168, 85, 247, 0.22), rgba(56, 189, 248, 0.1) 45%, transparent 75%)`;
 
   const handleIdentityPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (shouldReduceMotion || e.pointerType === 'touch') return;
@@ -104,7 +109,7 @@ export function About() {
         />
 
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Left Visual Column — Premium HK Developer Identity */}
+          {/* Left Visual Column — Compact 3D HK Monogram Identity Card */}
           <motion.div
             initial={{ opacity: 0, x: -32, scale: 0.96 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
@@ -113,7 +118,7 @@ export function About() {
             className="lg:col-span-5"
           >
             <motion.div
-              animate={shouldReduceMotion ? undefined : { y: [-5, 5, -5] }}
+              animate={shouldReduceMotion ? undefined : { y: [-4, 4, -4] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
               style={
                 shouldReduceMotion
@@ -122,15 +127,15 @@ export function About() {
               }
               onPointerMove={handleIdentityPointerMove}
               onPointerLeave={handleIdentityPointerLeave}
-              className="group relative mx-auto max-w-md will-change-transform"
+              className="group relative mx-auto max-w-[460px] px-3 sm:px-5 pt-6 pb-8 will-change-transform"
             >
-              {/* Soft Purple & Violet Ambient Glow */}
-              <div className="pointer-events-none absolute -inset-5 rounded-[2.25rem] bg-gradient-to-tr from-violet-600/30 via-purple-500/20 to-sky-500/20 light:from-violet-400/25 light:via-purple-300/20 light:to-sky-300/20 blur-2xl" />
+              {/* Ambient Purple & Cyan Backlight */}
+              <div className="pointer-events-none absolute inset-x-4 top-6 bottom-8 rounded-3xl bg-gradient-to-tr from-violet-600/30 via-purple-500/20 to-cyan-400/25 light:from-violet-400/25 light:via-purple-300/20 light:to-sky-300/25 blur-2xl" />
 
-              {/* Main Glassmorphic Developer Identity Chassis */}
-              <div className="relative rounded-[1.9rem] p-[1.5px] bg-gradient-to-br from-violet-400/60 via-purple-500/30 to-sky-400/50 shadow-[0_28px_70px_-15px_rgba(2,6,23,0.9),0_0_45px_rgba(139,92,246,0.22)] light:shadow-[0_24px_55px_-16px_rgba(15,23,42,0.14),0_0_32px_rgba(124,58,237,0.12)]">
-                <div className="relative aspect-[4/4.4] overflow-hidden rounded-[1.82rem] bg-[#070B1E]/95 light:bg-white/95 backdrop-blur-xl flex flex-col justify-between">
-                  {/* Mouse-following lighting layer */}
+              {/* Main Compact Dark Glassmorphism Panel with Neon Purple-Blue Border */}
+              <div className="relative rounded-[1.6rem] p-[1.5px] bg-gradient-to-br from-violet-400/75 via-purple-500/45 to-cyan-400/75 shadow-[0_24px_65px_-14px_rgba(2,6,23,0.92),0_0_40px_rgba(139,92,246,0.28)] light:shadow-[0_22px_50px_-14px_rgba(15,23,42,0.16),0_0_28px_rgba(124,58,237,0.15)]">
+                <div className="relative min-h-[295px] sm:min-h-[325px] overflow-hidden rounded-[calc(1.6rem-1.5px)] bg-gradient-to-b from-[#0C1232]/95 via-[#070B1E]/95 to-[#0B0F26]/95 light:from-white/95 light:via-slate-50/95 light:to-violet-50/90 backdrop-blur-2xl flex flex-col items-center justify-center px-6 py-7">
+                  {/* Mouse-following lighting */}
                   {!shouldReduceMotion && (
                     <motion.div
                       aria-hidden="true"
@@ -139,184 +144,175 @@ export function About() {
                     />
                   )}
 
-                  {/* Subtle Futuristic Code Editor Background Layer */}
+                  {/* Subtle Code Editor Background Layer */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-0 flex flex-col justify-between p-4 opacity-30 light:opacity-45 select-none"
+                    className="pointer-events-none absolute inset-0 z-0 overflow-hidden p-5 opacity-[0.16] light:opacity-[0.28] select-none"
                   >
-                    <div className="flex items-center justify-between border-b border-white/10 light:border-slate-200 pb-2.5">
-                      <div className="flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-                        <span className="h-2 w-2 rounded-full bg-amber-400/80" />
-                        <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-                      </div>
-                      <span className="font-mono text-[10px] text-violet-300/80 light:text-violet-700/75 flex items-center gap-1">
-                        <Terminal className="h-3 w-3" />
-                        himakash.identity.ts
-                      </span>
-                      <span className="w-8" />
-                    </div>
-
-                    <pre className="my-auto font-mono text-[10.5px] sm:text-[11px] leading-[1.75] text-slate-400 light:text-slate-500 overflow-hidden">
-                      <span className="text-slate-600 light:text-slate-400">01  </span>
-                      <span className="text-violet-400 light:text-violet-600">const</span>{' '}
-                      <span className="text-sky-300 light:text-sky-700">engineer</span> = {'{'}
-                      {'\n'}
-                      <span className="text-slate-600 light:text-slate-400">02  </span>
-                      {'  '}brand:{' '}
-                      <span className="text-emerald-300 light:text-emerald-700">&quot;{PROFILE.brandName}&quot;</span>,
-                      {'\n'}
-                      <span className="text-slate-600 light:text-slate-400">03  </span>
-                      {'  '}role:{' '}
-                      <span className="text-purple-300 light:text-purple-700">&quot;{PROFILE.primaryRole}&quot;</span>,
-                      {'\n'}
-                      <span className="text-slate-600 light:text-slate-400">04  </span>
-                      {'  '}focus: [
-                      <span className="text-amber-300 light:text-amber-700">&quot;Full-Stack&quot;</span>,{' '}
-                      <span className="text-amber-300 light:text-amber-700">&quot;UI/UX&quot;</span>],
-                      {'\n'}
-                      <span className="text-slate-600 light:text-slate-400">05  </span>
-                      {'  '}craft:{' '}
-                      <span className="text-sky-300 light:text-sky-700">&quot;{PROFILE.footerTagline}&quot;</span>
-                      {'\n'}
-                      <span className="text-slate-600 light:text-slate-400">06  </span>
-                      {'}'};
+                    <pre className="font-mono text-[10px] leading-[1.7] text-slate-300 light:text-slate-500">
+                      <span className="text-violet-400 light:text-violet-600">export const</span>{' '}
+                      <span className="text-cyan-300 light:text-sky-700">HimaKash</span> = {'{\n'}
+                      {'  '}name: <span className="text-emerald-300 light:text-emerald-700">&quot;{PROFILE.fullName}&quot;</span>,{'\n'}
+                      {'  '}role: <span className="text-purple-300 light:text-purple-700">&quot;{PROFILE.primaryRole}&quot;</span>,{'\n'}
+                      {'  '}stack: [<span className="text-sky-300 light:text-sky-700">&quot;React&quot;</span>, <span className="text-sky-300 light:text-sky-700">&quot;TS&quot;</span>, <span className="text-sky-300 light:text-sky-700">&quot;Java&quot;</span>, <span className="text-sky-300 light:text-sky-700">&quot;Node&quot;</span>],{'\n'}
+                      {'  '}design: <span className="text-pink-300 light:text-pink-700">&quot;Figma &amp; UI/UX&quot;</span>,{'\n'}
+                      {'  '}mission: <span className="text-amber-300 light:text-amber-700">&quot;{PROFILE.footerTagline}&quot;</span>{'\n'}
+                      {'};'}
                     </pre>
-
-                    <div className="h-6" />
                   </div>
 
-                  {/* Subtle Radial Vignette behind Center Monogram */}
+                  {/* Subtle Bottom Panel Horizon Glow */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_50%_48%,rgba(11,16,38,0.88)_0%,rgba(7,11,30,0.55)_52%,transparent_85%)] light:bg-[radial-gradient(circle_at_50%_48%,rgba(255,255,255,0.92)_0%,rgba(248,250,252,0.58)_54%,transparent_88%)]"
+                    className="pointer-events-none absolute inset-x-10 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-violet-400 to-cyan-400 opacity-85 shadow-[0_0_16px_rgba(56,189,248,0.85)]"
                   />
 
-                  {/* Floating Technology Symbols Around Central Monogram */}
-                  {FLOATING_TECH_SYMBOLS.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <motion.div
-                        key={item.label}
-                        animate={
-                          shouldReduceMotion
-                            ? undefined
-                            : { y: [-4, 4, -4], rotate: [-2, 2, -2] }
-                        }
-                        transition={{
-                          duration: 4.4,
-                          delay: item.delay,
-                          repeat: Infinity,
-                          ease: 'easeInOut',
-                        }}
-                        title={item.label}
-                        className={`absolute z-20 ${item.pos} flex items-center gap-1.5 rounded-xl border border-violet-500/30 light:border-violet-200 bg-[#0B1026]/85 light:bg-white/95 px-2.5 py-2 backdrop-blur-md shadow-[0_8px_20px_rgba(2,6,23,0.65)] light:shadow-[0_6px_16px_rgba(15,23,42,0.08)]`}
+                  {/* Centerpiece: Circular Orbital Rings + Large Glowing 3D HK Monogram */}
+                  <div className="relative z-20 flex items-center justify-center my-2">
+                    {/* Circular Aura & Ring */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-40 w-40 sm:h-44 sm:w-44 rounded-full bg-gradient-to-tr from-violet-600/30 via-purple-500/20 to-cyan-400/30 blur-xl"
+                    />
+                    <motion.div
+                      animate={shouldReduceMotion ? undefined : { rotate: 360 }}
+                      transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-32 w-32 sm:h-36 sm:w-36 rounded-full border-2 border-violet-400/55 light:border-violet-400/70 shadow-[0_0_28px_rgba(139,92,246,0.45),inset_0_0_22px_rgba(56,189,248,0.28)]"
+                    />
+
+                    {/* Tilted Elliptical Orbit Rings (Purple & Cyan) */}
+                    <motion.div
+                      animate={shouldReduceMotion ? undefined : { rotate: 360 }}
+                      transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-40 w-56 sm:h-44 sm:w-64 rounded-full border border-violet-400/50 shadow-[0_0_16px_rgba(168,85,247,0.4)] [transform:rotateX(72deg)_rotateZ(-14deg)]"
+                    />
+                    <motion.div
+                      animate={shouldReduceMotion ? undefined : { rotate: -360 }}
+                      transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute h-40 w-56 sm:h-44 sm:w-64 rounded-full border border-cyan-400/45 shadow-[0_0_16px_rgba(56,189,248,0.35)] [transform:rotateX(72deg)_rotateZ(14deg)]"
+                    />
+
+                    {/* Large Glowing 3D HK Monogram SVG */}
+                    <motion.div
+                      whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
+                      transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                      className="relative z-10 flex items-center justify-center px-4 py-3"
+                    >
+                      <svg
+                        viewBox="0 0 132 76"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        className="h-16 w-28 sm:h-20 sm:w-36 drop-shadow-[0_10px_22px_rgba(139,92,246,0.55)]"
+                        aria-label="3D HK Monogram for HimaKash"
                       >
-                        <Icon
-                          className="h-4 w-4 sm:h-4.5 sm:w-4.5"
-                          style={{ color: isLight ? item.lightColor : item.color }}
-                        />
-                        <span className="font-mono text-[10px] font-medium text-slate-200 light:text-slate-700">
-                          {item.label}
-                        </span>
-                      </motion.div>
-                    );
-                  })}
+                        <defs>
+                          <linearGradient id="hk3dFaceH" x1="12" y1="8" x2="62" y2="68" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor={isLight ? '#7C3AED' : '#E9D5FF'} />
+                            <stop offset="48%" stopColor={isLight ? '#6D28D9' : '#A855F7'} />
+                            <stop offset="100%" stopColor={isLight ? '#4F46E5' : '#6366F1'} />
+                          </linearGradient>
+                          <linearGradient id="hk3dFaceK" x1="66" y1="8" x2="122" y2="68" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor={isLight ? '#6D28D9' : '#C084FC'} />
+                            <stop offset="55%" stopColor={isLight ? '#2563EB' : '#60A5FA'} />
+                            <stop offset="100%" stopColor={isLight ? '#0284C7' : '#22D3EE'} />
+                          </linearGradient>
+                          <linearGradient id="hk3dDepth" x1="12" y1="12" x2="124" y2="72" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stopColor={isLight ? '#4C1D95' : '#3B0764'} />
+                            <stop offset="100%" stopColor={isLight ? '#1E3A8A' : '#0E7490'} />
+                          </linearGradient>
+                        </defs>
 
-                  {/* Central Animated "HK" Monogram Emblem */}
-                  <div className="relative z-20 my-auto flex flex-col items-center justify-center px-6 text-center">
-                    {/* Rotating Orbital Ring */}
-                    <div className="relative flex items-center justify-center">
-                      <motion.div
-                        animate={shouldReduceMotion ? undefined : { rotate: 360 }}
-                        transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-                        aria-hidden="true"
-                        className="absolute h-40 w-40 sm:h-44 sm:w-44 rounded-full border border-dashed border-violet-400/35 light:border-violet-400/45"
-                      />
-                      <motion.div
-                        animate={shouldReduceMotion ? undefined : { rotate: -360 }}
-                        transition={{ duration: 32, repeat: Infinity, ease: 'linear' }}
-                        aria-hidden="true"
-                        className="absolute h-48 w-48 sm:h-52 sm:w-52 rounded-full border border-sky-400/20 light:border-sky-500/25"
-                      />
-
-                      {/* Glowing HK Emblem Badge */}
-                      <motion.div
-                        whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
-                        transition={{ type: 'spring', stiffness: 260, damping: 18 }}
-                        className="relative flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-[2rem] border border-violet-400/45 light:border-violet-300 bg-gradient-to-br from-[#141D45] via-[#0B1026] to-[#080B1C] light:from-white light:via-violet-50/80 light:to-indigo-50/90 shadow-[0_0_45px_rgba(139,92,246,0.45),inset_0_1px_1px_rgba(255,255,255,0.2)] light:shadow-[0_18px_40px_rgba(124,58,237,0.22),inset_0_1px_1px_rgba(255,255,255,1)]"
-                      >
-                        <div
-                          aria-hidden="true"
-                          className="absolute -inset-2 rounded-[2.25rem] bg-gradient-to-tr from-violet-600/30 to-sky-400/25 blur-xl"
-                        />
-
-                        {/* Custom Geometric HK Monogram SVG */}
-                        <svg
-                          viewBox="0 0 88 56"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                          className="relative z-10 h-14 w-20 sm:h-16 sm:w-24"
-                          aria-label="HK Monogram for HimaKash"
-                        >
-                          <defs>
-                            <linearGradient id="hkAboutGrad" x1="8" y1="8" x2="80" y2="48" gradientUnits="userSpaceOnUse">
-                              <stop offset="0%" stopColor={isLight ? '#6D28D9' : '#E9D5FF'} />
-                              <stop offset="50%" stopColor={isLight ? '#7C3AED' : '#A855F7'} />
-                              <stop offset="100%" stopColor={isLight ? '#0284C7' : '#38BDF8'} />
-                            </linearGradient>
-                          </defs>
-                          {/* H */}
-                          <motion.path
-                            d="M12 10V46M36 10V46M12 28H36"
-                            stroke="url(#hkAboutGrad)"
-                            strokeWidth="6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            initial={{ pathLength: 0 }}
-                            whileInView={{ pathLength: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.85, ease: 'easeInOut' }}
+                        {/* 3D Extruded Back Depth Layer */}
+                        <g transform="translate(3.5, 4)">
+                          <path
+                            d="M14 10H27V32H47V10H60V66H47V43H27V66H14V10Z"
+                            fill="url(#hk3dDepth)"
+                            opacity="0.9"
                           />
-                          {/* K */}
-                          <motion.path
-                            d="M52 10V46M76 10L53 28L77 46"
-                            stroke="url(#hkAboutGrad)"
-                            strokeWidth="6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            initial={{ pathLength: 0 }}
-                            whileInView={{ pathLength: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.9, delay: 0.15, ease: 'easeInOut' }}
+                          <path
+                            d="M70 10H83V34L104 10H120L95 37L121 66H104L83 41V66H70V10Z"
+                            fill="url(#hk3dDepth)"
+                            opacity="0.9"
                           />
-                          <circle cx="77" cy="10" r="3" fill={isLight ? '#7C3AED' : '#38BDF8'} />
-                        </svg>
-                      </motion.div>
-                    </div>
+                        </g>
 
-                    {/* Identity Title & Brand Pill */}
-                    <div className="mt-8 space-y-1.5">
-                      <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white light:text-slate-900">
-                        {PROFILE.primaryRole}
-                      </h3>
-                      <p className="font-mono text-xs uppercase tracking-[0.26em] text-violet-300 light:text-violet-700">
-                        {PROFILE.brandName} &bull; {PROFILE.fullName}
-                      </p>
-                    </div>
+                        {/* Front Beveled 3D Face Layer */}
+                        <path
+                          d="M14 10H27V32H47V10H60V66H47V43H27V66H14V10Z"
+                          fill="url(#hk3dFaceH)"
+                          stroke={isLight ? 'rgba(255,255,255,0.4)' : 'rgba(255,255,255,0.45)'}
+                          strokeWidth="0.9"
+                          strokeLinejoin="round"
+                        />
+                        <path
+                          d="M70 10H83V34L104 10H120L95 37L121 66H104L83 41V66H70V10Z"
+                          fill="url(#hk3dFaceK)"
+                          stroke={isLight ? 'rgba(255,255,255,0.4)' : 'rgba(224,242,254,0.55)'}
+                          strokeWidth="0.9"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </motion.div>
                   </div>
 
-                  {/* Subtle Bottom Status Footer inside Identity Card */}
-                  <div className="relative z-20 mx-4 mb-4 flex items-center justify-between rounded-xl border border-white/10 light:border-slate-200 bg-[#050816]/80 light:bg-slate-50/90 px-4 py-2.5 backdrop-blur-md">
-                    <span className="font-mono text-[11px] text-slate-300 light:text-slate-700">
-                      &lt;/&gt; Clean Engineering
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-sky-300 light:text-violet-700">
-                      <span className="h-1.5 w-1.5 rounded-full bg-violet-400 light:bg-violet-600" />
-                      UI/UX Craft
-                    </span>
+                  {/* Title & Subtitle Directly Below Monogram */}
+                  <div className="relative z-20 mt-4 text-center">
+                    <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white light:text-slate-900">
+                      Software <span className="text-gradient-accent">Engineer</span>
+                    </h3>
+
+                    <div className="mt-2 flex items-center justify-center gap-2.5">
+                      <span className="h-[1px] w-6 sm:w-8 bg-gradient-to-r from-transparent to-violet-400/60" />
+                      <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-slate-300 light:text-slate-600 whitespace-nowrap">
+                        HIMAKASH &bull; HIMASHA KASHMIRA
+                      </p>
+                      <span className="h-[1px] w-6 sm:w-8 bg-gradient-to-l from-transparent to-cyan-400/60" />
+                    </div>
                   </div>
                 </div>
+              </div>
+
+              {/* Symmetrically Arranged Floating Tech Badges */}
+              {ORBIT_BADGES.map((badge) => {
+                const Icon = badge.icon;
+                return (
+                  <motion.div
+                    key={badge.label}
+                    animate={
+                      shouldReduceMotion
+                        ? undefined
+                        : { y: [-3.5, 3.5, -3.5] }
+                    }
+                    transition={{
+                      duration: 4.2,
+                      delay: badge.delay,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    whileHover={shouldReduceMotion ? undefined : { scale: 1.1, y: -3 }}
+                    className={`absolute z-30 ${badge.pos} ${badge.tilt} flex w-[58px] sm:w-[66px] flex-col items-center justify-center gap-1 rounded-2xl border border-violet-400/45 light:border-violet-200 bg-[#0D1333]/92 light:bg-white/95 py-2 px-1.5 backdrop-blur-xl shadow-[0_12px_28px_rgba(2,6,23,0.85),0_0_18px_rgba(139,92,246,0.28)] light:shadow-[0_10px_24px_rgba(15,23,42,0.12)] transition-colors hover:border-cyan-400/70`}
+                  >
+                    <Icon
+                      className="h-5 w-5 sm:h-6 sm:w-6"
+                      style={{ color: isLight ? badge.lightColor : badge.color }}
+                    />
+                    <span className="font-sans text-[9.5px] sm:text-[10px] font-semibold tracking-tight text-slate-100 light:text-slate-800">
+                      {badge.label}
+                    </span>
+                  </motion.div>
+                );
+              })}
+
+              {/* Futuristic Circular Pedestal Base Rings Beneath Panel */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none relative mx-auto -mt-1 flex flex-col items-center"
+              >
+                <div className="h-3 w-[68%] rounded-[100%] border border-violet-400/45 bg-gradient-to-r from-violet-500/20 via-cyan-400/25 to-violet-500/20 shadow-[0_0_24px_rgba(139,92,246,0.45)] light:opacity-70" />
+                <div className="-mt-1.5 h-3.5 w-[82%] rounded-[100%] border border-cyan-400/35 bg-gradient-to-r from-transparent via-violet-500/15 to-transparent shadow-[0_0_28px_rgba(56,189,248,0.3)] light:opacity-60" />
               </div>
             </motion.div>
           </motion.div>
